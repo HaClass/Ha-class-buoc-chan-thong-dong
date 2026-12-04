@@ -178,11 +178,6 @@
           <span>🌸</span>
           <span>Hoan Hỷ</span>
         </button>
-        <button type="button" onclick="downloadCurrentHtmlFile()" title="Tải tệp index.html về máy để đưa lên GitHub"
-          class="px-2.5 py-1.5 rounded-lg bg-amber-300/25 hover:bg-amber-300/40 border border-amber-300/50 text-amber-100 text-xs font-semibold transition flex items-center gap-1 flex-shrink-0">
-          <span>💾</span>
-          <span class="hidden md:inline">Tải HTML</span>
-        </button>
         <input type="file" id="quickPracticeUploadInput" accept=".json,.pdf,application/pdf" class="hidden" onchange="handleQuickPracticeUpload(event)" />
       </div>
     </div>
@@ -1769,6 +1764,11 @@
       if (!imgEl) return;
       imgEl.src = './avatar.jpg';
       imgEl.onerror = function () {
+        if (!this.dataset.triedAlt) {
+          this.dataset.triedAlt = '1';
+          this.src = './ha%201.jpg';
+          return;
+        }
         this.onerror = null;
         this.src = DEFAULT_WUXIA_AVATAR_SVG;
       };
@@ -2917,30 +2917,6 @@
       return "Học sinh Ha's Class";
     }
 
-    function downloadCurrentHtmlFile() {
-      try {
-        const clonedDoc = document.documentElement.cloneNode(true);
-        const clonedWelcome = clonedDoc.querySelector('#welcomeIntroModal');
-        if (clonedWelcome) clonedWelcome.classList.remove('hidden');
-        const clonedToast = clonedDoc.querySelector('#toastContainer');
-        if (clonedToast) clonedToast.innerHTML = '';
-
-        const htmlContent = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('💾', 'Đã tải tệp index.html', 'Tệp index.html đã được lưu về thư mục Downloads trên máy của bạn.');
-      } catch (err) {
-        showToast('⚠️', 'Không thể tải tự động', 'Bạn hãy bấm biểu tượng Sao chép (Copy) ở góc trên khung mã và lưu thành index.html nhé.');
-      }
-    }
-
     // Gắn toàn bộ hàm xử lý lên đối tượng window và khởi chạy ứng dụng khi tải trang xong
     Object.assign(window, {
       toggleSound,
@@ -2975,8 +2951,7 @@
       saveCurrentEditedQuestion,
       exportQuestionsJson,
       importQuestionsJson,
-      savePracticeStudentName,
-      downloadCurrentHtmlFile
+      savePracticeStudentName
     });
 
     window.addEventListener('DOMContentLoaded', () => {
