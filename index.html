@@ -145,7 +145,7 @@
         <div class="relative shrink-0">
           <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl overflow-hidden border-4 border-amber-100 shadow-md bg-amber-50 flex items-center justify-center">
             <img id="teacherAvatar" src="./avatar.gif"
-              onerror="if(!this.dataset.step){this.dataset.step='1';this.src='./avatar.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='./avatar.png';}else{this.onerror=null;this.src='https://placehold.co/300x300/78350f/fef3c7?text=Ha%27s+Class';}"
+              onerror="handleAvatarFallback(this)"
               alt="Ha's Class" class="w-full h-full object-cover" />
           </div>
           <button onclick="openWelcomeModal()" title="Xem lời chào Ha's Class"
@@ -1139,6 +1139,19 @@
     // =========================================================================
     // 4. TRẠNG THÁI ỨNG DỤNG & BỘ NHỚ CỤC BỘ
     // =========================================================================
+    function handleAvatarFallback(img) {
+      if (!img.dataset.step) {
+        img.dataset.step = '1';
+        img.src = './avatar.jpg';
+      } else if (img.dataset.step === '1') {
+        img.dataset.step = '2';
+        img.src = './avatar.png';
+      } else {
+        img.onerror = null;
+        img.src = 'https://placehold.co/300x300/78350f/fef3c7?text=Ha+Class';
+      }
+    }
+
     const STORAGE_KEYS = {
       smiles: 'has_class_smiles_v1',
       gratitudes: 'has_class_gratitudes_v1',
@@ -1508,7 +1521,7 @@
       // Lưu vào góc Mỉm Cười
       const smiles = JSON.parse(localStorage.getItem(STORAGE_KEYS.smiles) || '[]');
       smiles.unshift({
-        student: state.studentName.trim() || 'Học sinh Ha’s Class',
+        student: state.studentName.trim() || "Học sinh Ha's Class",
         title: exam.title,
         score: `${correct}/${total} câu (${score} điểm)`,
         time: new Date().toLocaleString('vi-VN')
@@ -1591,7 +1604,7 @@
           author: 'Thầy Hà',
           target: 'Gửi Các Con Học Sinh',
           text: 'Cảm ơn các con mỗi ngày đã cố gắng từng chút một. Chỉ cần hôm nay con hiểu thêm một ý nhỏ hơn hôm qua, đó đã là một bước chân rất đẹp rồi.',
-          time: 'Ha’s Class'
+          time: "Ha's Class"
         }
       ];
       const all = [...saved, ...defaults];
@@ -1613,7 +1626,7 @@
     }
 
     function saveGratitude() {
-      const author = document.getElementById('gratitudeAuthor').value.trim() || 'Một bạn nhỏ Ha’s Class';
+      const author = document.getElementById('gratitudeAuthor').value.trim() || "Một bạn nhỏ Ha's Class";
       const target = document.getElementById('gratitudeTarget').value;
       const text = document.getElementById('gratitudeText').value.trim();
       if (!text) {
@@ -1660,6 +1673,7 @@
     }
 
     // Gắn toàn bộ hàm xử lý lên đối tượng window
+    window.handleAvatarFallback = handleAvatarFallback;
     window.closeWelcomeModal = closeWelcomeModal;
     window.openWelcomeModal = openWelcomeModal;
     window.goHome = goHome;
