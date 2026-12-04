@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ha's Class - Bước Chân Thong Dong</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #faf8f5;
+      color: #292524;
+    }
+    .font-serif-zen {
+      font-family: 'Lora', Georgia, serif;
+    }
+    .clean-card {
+      background: #ffffff;
+      box-shadow: 0 4px 20px -4px rgba(120, 83, 46, 0.08);
+    }
+    .zen-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .zen-scroll::-webkit-scrollbar-thumb {
+      background: #d6ccc2;
+      border-radius: 9999px;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-amber-950">
+  <!-- Khung Chào Mừng Mở Đầu -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-[#fffdf9] max-w-2xl w-full rounded-3xl p-5 sm:p-8 shadow-2xl border border-amber-800/20 my-auto fade-in">
+      <div class="flex items-center justify-center gap-2 text-amber-800 mb-3">
+        <svg class="w-7 h-7 text-amber-700" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C9.8 5.2 9 8.2 12 11.5C15 8.2 14.2 5.2 12 2ZM6.2 5.5C4.6 8.6 5.2 11.5 9.2 13.2C8.5 9.6 7.8 7.4 6.2 5.5ZM17.8 5.5C16.2 7.4 15.5 9.6 14.8 13.2C18.8 11.5 19.4 8.6 17.8 5.5ZM3 11.5C3.5 14.8 6 16.8 10.5 16.5C8 14.2 5.8 12.6 3 11.5ZM21 11.5C18.2 12.6 16 14.2 13.5 16.5C18 16.8 20.5 14.8 21 11.5ZM12 14.5C9.5 16.5 7 18 4.5 18.5C7 20.2 9.5 21 12 21C14.5 21 17 20.2 19.5 18.5C17 18 14.5 16.5 12 14.5Z"/>
+        </svg>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-800">Ha’s Class</span>
+      </div>
+
+      <h2 class="font-serif-zen text-xl sm:text-2xl font-bold text-center text-amber-950 mb-3">
+        Ha’s Class – Nơi Này Có Yêu Và Thương
+      </h2>
+
+      <p class="text-xs sm:text-sm text-stone-700 leading-relaxed mb-4 text-center">
+        Ha’s Class là một góc nhỏ bình yên trên hành trình học Toán. Nơi ấy, mỗi bài toán là một cơ hội để khám phá, mỗi lần chưa làm đúng là một dịp để trưởng thành, mỗi bước tiến dù nhỏ bé cũng đều đáng được trân quý.
+      </p>
+
+      <div class="space-y-2.5 mb-4">
+        <div class="rounded-2xl p-3 bg-amber-50/80 border border-amber-800/15">
+          <div class="text-xs sm:text-sm font-extrabold text-amber-950">😊 Mỉm Cười – Trân quý từng bước tiến</div>
+          <p class="text-xs text-stone-600 mt-0.5 leading-relaxed">Cùng ghi nhận những nỗ lực, những đổi thay nhỏ bé và niềm vui học tập của các con mỗi ngày.</p>
+        </div>
+        <div class="rounded-2xl p-3 bg-emerald-50/70 border border-emerald-800/15">
+          <div class="text-xs sm:text-sm font-extrabold text-emerald-950">✍️ Lắng Nghe – Gửi trao yêu thương</div>
+          <p class="text-xs text-stone-600 mt-0.5 leading-relaxed">Một khoảng trời nhỏ để các con gửi lời biết ơn đến ba mẹ, thầy cô, bạn bè và viết xuống những điều trái tim mình muốn nói.</p>
+        </div>
+        <div class="rounded-2xl p-3 bg-rose-50/70 border border-rose-800/15">
+          <div class="text-xs sm:text-sm font-extrabold text-rose-950">🌸 Hoan Hỷ – Học trong niềm vui</div>
+          <p class="text-xs text-stone-600 mt-0.5 leading-relaxed">Nơi lưu giữ những bài học, đề cương và tài liệu luyện tập Toán, để các con thong dong khám phá tri thức, vun bồi sự kiên trì và nuôi dưỡng niềm tin vào chính mình.</p>
+        </div>
+      </div>
+
+      <p class="text-xs text-stone-600 leading-relaxed mb-3 text-center italic">
+        Mong rằng mỗi lần ghé thăm Ha’s Class, các con sẽ mang theo một chút bình an khi đến, một chút hiểu biết khi về và thật nhiều yêu thương trên hành trình trưởng thành.
+      </p>
+
+      <div class="rounded-2xl bg-stone-100/90 p-3 text-center text-xs font-semibold text-stone-700 space-y-0.5 mb-4">
+        <div>🌿 Học bằng sự kiên trì.</div>
+        <div>Lớn lên bằng lòng biết ơn.</div>
+        <div>Đồng hành bằng cả trái tim.</div>
+        <div class="pt-1.5 text-amber-900 font-bold">Thương chúc Quý Phụ huynh và các con mỗi ngày đều an lành và hoan hỷ.</div>
+      </div>
+
+      <div class="flex justify-center">
+        <button onclick="closeWelcomeModal()" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-amber-800 hover:bg-amber-900 active:scale-[0.99] text-white text-xs sm:text-sm font-extrabold shadow-lg transition-all cursor-pointer">
+          <svg class="w-5 h-5 text-amber-200" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C9.8 5.2 9 8.2 12 11.5C15 8.2 14.2 5.2 12 2ZM6.2 5.5C4.6 8.6 5.2 11.5 9.2 13.2C8.5 9.6 7.8 7.4 6.2 5.5ZM17.8 5.5C16.2 7.4 15.5 9.6 14.8 13.2C18.8 11.5 19.4 8.6 17.8 5.5ZM3 11.5C3.5 14.8 6 16.8 10.5 16.5C8 14.2 5.8 12.6 3 11.5ZM21 11.5C18.2 12.6 16 14.2 13.5 16.5C18 16.8 20.5 14.8 21 11.5ZM12 14.5C9.5 16.5 7 18 4.5 18.5C7 20.2 9.5 21 12 21C14.5 21 17 20.2 19.5 18.5C17 18 14.5 16.5 12 14.5Z"/>
+          </svg>
+          <span>Bắt Đầu Bước Chân Thong Dong</span>
+          <span class="text-base">👣</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thanh Điều Hướng Đầu Trang -->
+  <header class="sticky top-0 z-30 bg-[#faf8f5]/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group cursor-pointer">
+        <div class="w-10 h-10 rounded-2xl bg-amber-100 border border-amber-800/20 flex items-center justify-center text-amber-800 group-hover:bg-amber-800 group-hover:text-white transition-all">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C9.8 5.2 9 8.2 12 11.5C15 8.2 14.2 5.2 12 2ZM6.2 5.5C4.6 8.6 5.2 11.5 9.2 13.2C8.5 9.6 7.8 7.4 6.2 5.5ZM17.8 5.5C16.2 7.4 15.5 9.6 14.8 13.2C18.8 11.5 19.4 8.6 17.8 5.5ZM3 11.5C3.5 14.8 6 16.8 10.5 16.5C8 14.2 5.8 12.6 3 11.5ZM21 11.5C18.2 12.6 16 14.2 13.5 16.5C18 16.8 20.5 14.8 21 11.5ZM12 14.5C9.5 16.5 7 18 4.5 18.5C7 20.2 9.5 21 12 21C14.5 21 17 20.2 19.5 18.5C17 18 14.5 16.5 12 14.5Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-extrabold text-sm sm:text-base text-stone-900 tracking-tight leading-none">Ha's Class</div>
+          <div class="text-[11px] font-medium text-amber-800 mt-0.5">Bước Chân Thong Dong</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Bật / Tắt tiếng chuông chánh niệm"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-stone-200 hover:border-amber-700/40 flex items-center justify-center text-base shadow-xs transition-all cursor-pointer">
+          🔔
+        </button>
+        <button onclick="openSmileModal()"
+          class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white hover:bg-amber-50 border border-stone-200 hover:border-amber-700/30 text-xs font-bold text-stone-800 flex items-center gap-1.5 transition-all cursor-pointer">
+          <span>😊</span>
+          <span class="hidden sm:inline">Mỉm Cười</span>
+        </button>
+        <button onclick="openListenModal()"
+          class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-stone-200 hover:border-emerald-700/30 text-xs font-bold text-stone-800 flex items-center gap-1.5 transition-all cursor-pointer">
+          <span>✍️</span>
+          <span class="hidden sm:inline">Lắng Nghe</span>
+        </button>
+        <button onclick="openJoyModal()"
+          class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer">
+          <span>🌸</span>
+          <span class="hidden sm:inline">Hoan Hỷ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội Dung Chính -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+    <!-- Màn Hình Trang Chủ -->
+    <section id="homeView" class="space-y-6 fade-in">
+      <div class="clean-card rounded-3xl p-5 sm:p-8 border border-amber-800/15 flex flex-col md:flex-row items-center gap-6">
+        <div class="relative shrink-0">
+          <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl overflow-hidden border-4 border-amber-100 shadow-md bg-amber-50 flex items-center justify-center">
+            <img id="teacherAvatar" src="./avatar.gif"
+              onerror="if(!this.dataset.step){this.dataset.step='1';this.src='./avatar.jpg';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='./avatar.png';}else{this.onerror=null;this.src='https://placehold.co/300x300/78350f/fef3c7?text=Ha%27s+Class';}"
+              alt="Ha's Class" class="w-full h-full object-cover" />
+          </div>
+          <button onclick="openWelcomeModal()" title="Xem lời chào Ha's Class"
+            class="absolute -bottom-2 -right-2 w-9 h-9 rounded-2xl bg-amber-800 text-white flex items-center justify-center shadow-md hover:bg-amber-900 transition-all cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C9.8 5.2 9 8.2 12 11.5C15 8.2 14.2 5.2 12 2ZM6.2 5.5C4.6 8.6 5.2 11.5 9.2 13.2C8.5 9.6 7.8 7.4 6.2 5.5ZM17.8 5.5C16.2 7.4 15.5 9.6 14.8 13.2C18.8 11.5 19.4 8.6 17.8 5.5ZM3 11.5C3.5 14.8 6 16.8 10.5 16.5C8 14.2 5.8 12.6 3 11.5ZM21 11.5C18.2 12.6 16 14.2 13.5 16.5C18 16.8 20.5 14.8 21 11.5ZM12 14.5C9.5 16.5 7 18 4.5 18.5C7 20.2 9.5 21 12 21C14.5 21 17 20.2 19.5 18.5C17 18 14.5 16.5 12 14.5Z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex-1 text-center md:text-left space-y-2.5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold">
+            <span>🌿</span>
+            <span>Ở đâu có biết ơn, ở đó có hạnh phúc</span>
+          </div>
+          <h1 class="font-serif-zen text-2xl sm:text-3xl font-bold text-stone-900 leading-snug">
+            Bước Chân Thong Dong Cùng Toán Học
+          </h1>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-2xl">
+            Chọn khối lớp của con bên dưới để khám phá hệ thống <strong>Đề cương</strong>, <strong>Đề luyện tập</strong> có lời giải từng bước và <strong>Đề thi các trường</strong>. Làm chậm rãi, hiểu sâu sắc, mỗi bước đi là một niềm vui.
+          </p>
+          <div class="pt-1 flex flex-wrap items-center justify-center md:justify-start gap-2">
+            <button onclick="openWelcomeModal()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition-all cursor-pointer">
+              💌 Lời chào Ha’s Class
+            </button>
+            <button onclick="playMindfulBell()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-800/15 text-xs font-bold transition-all cursor-pointer">
+              🔔 Nghe tiếng chuông bình an
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chọn Khối Lớp -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button onclick="selectGrade(6)" class="clean-card rounded-3xl p-6 text-left border border-amber-800/15 hover:border-amber-700/50 hover:-translate-y-0.5 transition-all group cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-900 font-extrabold text-lg flex items-center justify-center group-hover:bg-amber-800 group-hover:text-white transition-all">6</span>
+            <span class="text-xs font-bold text-amber-800">10 đề HK1 →</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-stone-900">Toán Lớp 6</h3>
+          <p class="text-xs text-stone-600 mt-1">Số tự nhiên, Số nguyên, ƯCLN – BCNN & Hình học trực quan.</p>
+        </button>
+
+        <button onclick="selectGrade(7)" class="clean-card rounded-3xl p-6 text-left border border-amber-800/15 hover:border-amber-700/50 hover:-translate-y-0.5 transition-all group cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-900 font-extrabold text-lg flex items-center justify-center group-hover:bg-emerald-800 group-hover:text-white transition-all">7</span>
+            <span class="text-xs font-bold text-emerald-800">10 đề HK1 →</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-stone-900">Toán Lớp 7</h3>
+          <p class="text-xs text-stone-600 mt-1">Số hữu tỉ, Số thực, Biểu đồ thống kê & Tam giác bằng nhau.</p>
+        </button>
+
+        <button onclick="selectGrade(8)" class="clean-card rounded-3xl p-6 text-left border border-amber-800/15 hover:border-amber-700/50 hover:-translate-y-0.5 transition-all group cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-900 font-extrabold text-lg flex items-center justify-center group-hover:bg-sky-800 group-hover:text-white transition-all">8</span>
+            <span class="text-xs font-bold text-sky-800">10 đề HK1 →</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-stone-900">Toán Lớp 8</h3>
+          <p class="text-xs text-stone-600 mt-1">Đa thức, Hằng đẳng thức, Tứ giác & Định lí Thalès.</p>
+        </button>
+
+        <button onclick="selectGrade(9)" class="clean-card rounded-3xl p-6 text-left border border-amber-800/15 hover:border-amber-700/50 hover:-translate-y-0.5 transition-all group cursor-pointer">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-900 font-extrabold text-lg flex items-center justify-center group-hover:bg-rose-800 group-hover:text-white transition-all">9</span>
+            <span class="text-xs font-bold text-rose-800">Khám phá →</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-stone-900">Toán Lớp 9</h3>
+          <p class="text-xs text-stone-600 mt-1">Căn bậc hai, Phương trình, Hệ thức lượng & Đường tròn.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Màn Hình Chi Tiết Khối Lớp -->
+    <section id="gradeView" class="hidden space-y-5 fade-in">
+      <div class="clean-card rounded-3xl p-4 sm:p-6 border border-amber-800/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button onclick="goHome()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold transition-all cursor-pointer">
+            ← Trang chủ
+          </button>
+          <div>
+            <h2 id="gradeHeading" class="text-lg sm:text-xl font-extrabold text-stone-900">Toán Lớp 8</h2>
+            <p class="text-xs text-stone-500">Ở đâu có biết ơn, ở đó có hạnh phúc</p>
+          </div>
+        </div>
+
+        <!-- Tabs Học Kỳ -->
+        <div id="termTabs" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Tabs Phân Mục Con -->
+      <div id="subTabs" class="flex flex-wrap gap-2"></div>
+
+      <!-- Nội Dung Danh Sách Đề -->
+      <div id="subTabContent"></div>
+    </section>
+
+    <!-- Màn Hình Làm Bài Trắc Nghiệm -->
+    <section id="examView" class="hidden space-y-5 fade-in">
+      <div class="clean-card rounded-3xl p-4 sm:p-6 border border-amber-800/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div id="examMeta" class="text-xs font-bold text-amber-800">Toán 8 • HK1</div>
+          <h2 id="examTitle" class="text-base sm:text-lg font-extrabold text-stone-900 mt-0.5">Đề luyện tập</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="examProgressBadge" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">Đã chọn: 0/12</span>
+          <button onclick="exitExam()" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition-all cursor-pointer">
+            Thoát đề
+          </button>
+        </div>
+      </div>
+
+      <div id="examQuestionsContainer" class="space-y-4"></div>
+
+      <div id="examSubmitBar" class="clean-card rounded-3xl p-4 sm:p-5 border border-amber-800/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-xs text-stone-600">
+          Con hãy kiểm tra lại các câu đã chọn trước khi nộp bài nhé.
+        </div>
+        <button onclick="submitExam()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-amber-800 hover:bg-amber-900 text-white text-xs sm:text-sm font-extrabold shadow-md transition-all cursor-pointer">
+          🪷 Nộp Bài & Xem Lời Giải Chi Tiết
+        </button>
+      </div>
+
+      <div id="examResultCard" class="hidden clean-card rounded-3xl p-5 sm:p-7 border-2 border-amber-700/30 bg-amber-50/50 space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- Chân Trang -->
+  <footer class="border-t border-stone-200/80 py-5 px-4 text-center text-xs text-stone-500">
+    Ha’s Class – Bước Chân Thong Dong • Học bằng sự kiên trì, lớn lên bằng lòng biết ơn 🪷
+  </footer>
+
+  <!-- Modal Xem Đề Cương -->
+  <div id="studyGuideModal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white max-w-3xl w-full max-h-[88vh] rounded-3xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between gap-3">
+        <div>
+          <span id="sgBadge" class="text-[11px] font-bold text-amber-800 uppercase">Đề cương</span>
+          <h3 id="sgTitle" class="text-base sm:text-lg font-extrabold text-stone-900">Tiêu đề đề cương</h3>
+        </div>
+        <button onclick="closeModal('studyGuideModal')" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="sgBody" class="p-5 sm:p-6 overflow-y-auto zen-scroll text-xs sm:text-sm text-stone-700 space-y-4 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Modal Mỉm Cười (Ghi nhận tiến bộ) -->
+  <div id="smileModal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white max-w-2xl w-full max-h-[86vh] rounded-3xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-amber-950">😊 Mỉm Cười – Trân Quý Từng Bước Tiến</h3>
+          <p class="text-xs text-stone-500">Nhật ký những bài luyện tập con đã hoàn thành</p>
+        </div>
+        <button onclick="closeModal('smileModal')" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="smileList" class="p-5 overflow-y-auto zen-scroll space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Modal Lắng Nghe (Gửi lời biết ơn) -->
+  <div id="listenModal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white max-w-2xl w-full max-h-[88vh] rounded-3xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-emerald-950">✍️ Lắng Nghe – Gửi Trao Yêu Thương</h3>
+          <p class="text-xs text-stone-500">Viết lời biết ơn hoặc điều trái tim con muốn nói</p>
+        </div>
+        <button onclick="closeModal('listenModal')" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto zen-scroll space-y-4">
+        <div class="rounded-2xl bg-emerald-50/70 p-4 border border-emerald-800/15 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="gratitudeAuthor" type="text" placeholder="Tên của con (ví dụ: Minh Anh 8A)" class="px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-xs font-medium focus:outline-none focus:border-emerald-700" />
+            <select id="gratitudeTarget" class="px-3.5 py-2 rounded-xl border border-stone-200 bg-white text-xs font-semibold text-stone-700 focus:outline-none focus:border-emerald-700">
+              <option value="Gửi Ba Mẹ yêu thương">💝 Gửi Ba Mẹ yêu thương</option>
+              <option value="Gửi Thầy Hà & Lớp học">🪷 Gửi Thầy Hà & Lớp học</option>
+              <option value="Gửi Bạn Bè thân mến">🌿 Gửi Bạn Bè thân mến</option>
+              <option value="Nhắn nhủ Chính Mình">✨ Nhắn nhủ Chính Mình</option>
+            </select>
+          </div>
+          <textarea id="gratitudeText" rows="3" placeholder="Hôm nay con biết ơn điều gì, hoặc có điều gì con muốn chia sẻ..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white text-xs focus:outline-none focus:border-emerald-700"></textarea>
+          <div class="flex justify-end">
+            <button onclick="saveGratitude()" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow-xs transition-all cursor-pointer">
+              ✍️ Gửi Lời Biết Ơn
+            </button>
+          </div>
+        </div>
+        <div id="gratitudeList" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hoan Hỷ (Tải tài liệu đính kèm) -->
+  <div id="joyModal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white max-w-2xl w-full max-h-[86vh] rounded-3xl shadow-2xl border border-stone-200 flex flex-col overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-rose-950">🌸 Hoan Hỷ – Kho Tài Liệu & Đề Đính Kèm</h3>
+          <p class="text-xs text-stone-500">Các con chọn và tải tài liệu ôn luyện về máy nhé</p>
+        </div>
+        <button onclick="closeModal('joyModal')" class="w-9 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="joyAttachmentsList" class="p-5 overflow-y-auto zen-scroll space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Hộp Thông Báo Nhẹ -->
+  <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 bg-stone-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // 1. TIỆN ÍCH HÌNH VẼ SVG MINH HỌA CHO TOÁN 8
+    // =========================================================================
+    function svgBarChart8(v1, v2, v3, v4) {
+      const max = Math.max(v1, v2, v3, v4, 25);
+      const scale = 68 / max;
+      const vals = [
+        { label: '8A', v: v1, x: 45 },
+        { label: '8B', v: v2, x: 115 },
+        { label: '8C', v: v3, x: 185 },
+        { label: '8D', v: v4, x: 255 }
+      ];
+      return `
+        <svg viewBox="0 0 330 115" class="w-full max-w-sm mx-auto my-2 bg-stone-50 rounded-xl border border-stone-200 p-2">
+          <line x1="25" y1="90" x2="310" y2="90" stroke="#44403c" stroke-width="1.5"/>
+          <line x1="25" y1="15" x2="25" y2="90" stroke="#44403c" stroke-width="1.5"/>
+          ${vals.map(item => {
+            const h = Math.round(item.v * scale);
+            const y = 90 - h;
+            return `
+              <rect x="${item.x}" y="${y}" width="32" height="${h}" rx="3" fill="#78716c"/>
+              <text x="${item.x + 16}" y="${y - 4}" text-anchor="middle" font-size="11" font-weight="bold" fill="#1c1917">${item.v}</text>
+              <text x="${item.x + 16}" y="104" text-anchor="middle" font-size="11" fill="#44403c">${item.label}</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function svgLineChart8(v1, v2, v3, v4) {
+      const vals = [
+        { label: 'T2', v: v1, x: 55 },
+        { label: 'T3', v: v2, x: 125 },
+        { label: 'T4', v: v3, x: 195 },
+        { label: 'T5', v: v4, x: 265 }
+      ];
+      const max = Math.max(v1, v2, v3, v4, 25);
+      const pts = vals.map(item => ({
+        ...item,
+        y: Math.round(85 - (item.v / max) * 58)
+      }));
+      const poly = pts.map(p => `${p.x},${p.y}`).join(' ');
+      return `
+        <svg viewBox="0 0 330 115" class="w-full max-w-sm mx-auto my-2 bg-stone-50 rounded-xl border border-stone-200 p-2">
+          <line x1="25" y1="90" x2="310" y2="90" stroke="#44403c" stroke-width="1.5"/>
+          <line x1="25" y1="15" x2="25" y2="90" stroke="#44403c" stroke-width="1.5"/>
+          <polyline fill="none" stroke="#92400e" stroke-width="2.5" points="${poly}"/>
+          ${pts.map(p => `
+            <circle cx="${p.x}" cy="${p.y}" r="4" fill="#92400e"/>
+            <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" font-size="11" font-weight="bold" fill="#1c1917">${p.v}</text>
+            <text x="${p.x}" y="104" text-anchor="middle" font-size="11" fill="#44403c">${p.label}</text>
+          `).join('')}
+        </svg>
+      `;
+    }
+
+    function svgPieChart8() {
+      return `
+        <svg viewBox="0 0 260 120" class="w-full max-w-xs mx-auto my-2 bg-stone-50 rounded-xl border border-stone-200 p-2">
+          <g transform="translate(130,60)">
+            <path d="M0,0 L42,0 A42,42 0 0,0 13,-40 Z" fill="#d6d3d1"/>
+            <path d="M0,0 L13,-40 A42,42 0 0,0 -42,0 Z" fill="#a8a29e"/>
+            <path d="M0,0 L-42,0 A42,42 0 0,0 24.7,34 Z" fill="#57534e"/>
+            <path d="M0,0 L24.7,34 A42,42 0 0,0 42,0 Z" fill="#f5f5f4" stroke="#a8a29e" stroke-width="0.8"/>
+            <text x="20" y="-12" font-size="9" font-weight="bold" fill="#1c1917">A 20%</text>
+            <text x="-28" y="-12" font-size="9" font-weight="bold" fill="#1c1917">B 30%</text>
+            <text x="-22" y="20" font-size="9" font-weight="bold" fill="#ffffff">C 35%</text>
+            <text x="15" y="15" font-size="9" font-weight="bold" fill="#1c1917">D 15%</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function svgTriangleMN() {
+      return `
+        <svg viewBox="0 0 260 115" class="w-full max-w-xs mx-auto my-2 bg-stone-50 rounded-xl border border-stone-200 p-2">
+          <polygon points="130,18 35,96 225,96" fill="none" stroke="#1c1917" stroke-width="2"/>
+          <line x1="82" y1="57" x2="178" y2="57" stroke="#92400e" stroke-width="2"/>
+          <text x="130" y="13" text-anchor="middle" font-size="11" font-weight="bold">A</text>
+          <text x="24" y="102" text-anchor="middle" font-size="11" font-weight="bold">B</text>
+          <text x="236" y="102" text-anchor="middle" font-size="11" font-weight="bold">C</text>
+          <text x="70" y="57" text-anchor="end" font-size="11" font-weight="bold" fill="#92400e">M</text>
+          <text x="190" y="57" text-anchor="start" font-size="11" font-weight="bold" fill="#92400e">N</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 2. DỮ LIỆU ĐỀ CƯƠNG, ĐỀ LUYỆN TẬP (30 ĐỀ HK1 KHỐI 6, 7, 8) & TÀI LIỆU
+    // =========================================================================
+    window.STUDY_GUIDES = [
+      {
+        id: 'sg-6-hk1',
+        grade: 6,
+        term: 'HK1',
+        school: 'Đề cương trọng tâm Ha’s Class',
+        title: 'Đề Cương Ôn Tập Cuối Học Kì I – Toán 6',
+        summary: 'Tổng hợp kiến thức trọng tâm: Tập hợp số nguyên, Lũy thừa, ƯCLN – BCNN và Hình học trực quan.',
+        sections: [
+          {
+            heading: 'I. Số Học (Số Tự Nhiên & Số Nguyên)',
+            bullets: [
+              'Quy tắc nhân, chia hai lũy thừa cùng cơ số: $a^m \\cdot a^n = a^{m+n}$; $a^m : a^n = a^{m-n}$ ($a \\neq 0, m \\ge n$).',
+              'Số nguyên tố là số tự nhiên lớn hơn $1$, chỉ có hai ước là $1$ và chính nó ($2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53\\dots$).',
+              'Tìm ƯCLN và BCNN bằng cách phân tích các số ra thừa số nguyên tố.',
+              'Thứ tự trong tập hợp số nguyên $\\mathbb{Z}$ và quy tắc cộng, trừ, nhân số nguyên.'
+            ]
+          },
+          {
+            heading: 'II. Hình Học Trực Quan & Tính Đối Xứng',
+            bullets: [
+              'Diện tích hình bình hành: $S = a \\cdot h$; Diện tích hình thoi: $S = \\frac{1}{2} d_1 \\cdot d_2$; Diện tích hình thang cân: $S = \\frac{(a+b)\\cdot h}{2}$.',
+              'Trục đối xứng & Tâm đối xứng của tam giác đều, hình vuông, lục giác đều, hình chữ nhật, hình thoi, hình bình hành.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sg-7-hk1',
+        grade: 7,
+        term: 'HK1',
+        school: 'Đề cương trọng tâm Ha’s Class',
+        title: 'Đề Cương Ôn Tập Cuối Học Kì I – Toán 7',
+        summary: 'Hệ thống lý thuyết Số hữu tỉ, Căn bậc hai số học, Số vô tỉ, Thống kê và Tam giác bằng nhau.',
+        sections: [
+          {
+            heading: 'I. Số Hữu Tỉ & Số Thực',
+            bullets: [
+              'Tập hợp số hữu tỉ kí hiệu là $\\mathbb{Q}$. Số vô tỉ viết được dưới dạng số thập phân vô hạn không tuần hoàn (ví dụ $\\sqrt{2}, \\sqrt{5}, \\pi$).',
+              'Căn bậc hai số học của số $a \\ge 0$ là số $x \\ge 0$ sao cho $x^2 = a$.',
+              'Giá trị tuyệt đối của số thực $x$: $|x| \\ge 0$ với mọi $x \\in \\mathbb{R}$.'
+            ]
+          },
+          {
+            heading: 'II. Thống Kê & Hình Học Phẳng',
+            bullets: [
+              'Biểu đồ đoạn thẳng dùng để biểu diễn sự thay đổi của một đại lượng theo thời gian.',
+              'Hai góc kề bù có tổng bằng $180^\\circ$. Hai góc so le trong tạo bởi hai đường thẳng song song thì bằng nhau.',
+              'Ba trường hợp bằng nhau của tam giác: c.c.c, c.g.c, g.c.g và tính chất đường trung trực của đoạn thẳng.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sg-8-hk1',
+        grade: 8,
+        term: 'HK1',
+        school: 'Đề cương trọng tâm Ha’s Class',
+        title: 'Đề Cương Ôn Tập Cuối Học Kì I – Toán 8',
+        summary: 'Trọng tâm Đa thức nhiều biến, 7 Hằng đẳng thức đáng nhớ, Phân tích đa thức thành nhân tử, Tứ giác và Định lí Thalès.',
+        sections: [
+          {
+            heading: 'I. Đại Số',
+            bullets: [
+              'Bậc của đơn thức thu gọn có hệ số khác $0$ là tổng số mũ của tất cả các biến.',
+              '7 hằng đẳng thức đáng nhớ và ứng dụng vào rút gọn biểu thức, tính nhanh, tìm giá trị lớn nhất / nhỏ nhất.',
+              'Phân tích đa thức thành nhân tử: đặt nhân tử chung, dùng hằng đẳng thức, nhóm hạng tử.'
+            ]
+          },
+          {
+            heading: 'II. Hình Học & Thống Kê',
+            bullets: [
+              'Dấu hiệu nhận biết hình bình hành, hình chữ nhật, hình thoi, hình vuông, hình thang cân.',
+              'Đường trung bình của tam giác song song với cạnh thứ ba và bằng nửa cạnh ấy.',
+              'Định lí Thalès trong tam giác và tính chất đường phân giác của tam giác.'
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. BỘ 30 ĐỀ TRẮC NGHIỆM CUỐI HỌC KÌ I – TOÁN 6, 7, 8 (360 CÂU)
+    // =========================================================================
+    function buildToan6HK1Exams() {
+      const raw = [
+        {
+          no: '01', ans: ['B','B','D','A','C','C','A','A','D','C','D','B'],
+          sol12: '$N + 3$ là bội chung của $12, 18, 20$. $\\text{BCNN}(12, 18, 20) = 180$. Vì $180 < N < 537$ nên $N + 3 = 360 \\Rightarrow N = 357$.',
+          qs: [
+            ['Tập hợp các số nguyên $x$ thỏa mãn $-3 < x \\le 1$ là:', ['$\\{-3; -2; -1; 0\\}$', '$\\{-2; -1; 0; 1\\}$', '$\\{-3; -2; -1; 0; 1\\}$', '$\\{-2; -1; 0\\}$']],
+            ['Trong các số sau, số nào là số nguyên tố?', ['$8$', '$17$', '$18$', '$12$']],
+            ['Kết quả của phép tính $2^3 \\cdot 2^2$ là:', ['$2^1$', '$2^9$', '$2^6$', '$2^5$']],
+            ['Số đối của số $-8$ là:', ['$8$', '$0$', '$9$', '$-8$']],
+            ['Giá trị của biểu thức $(-3) \\cdot 8 + 3 \\cdot (8 + 2)$ là:', ['$-6$', '$0$', '$6$', '$16$']],
+            ['Tìm số nguyên $x$, biết $2(x - 3) = -10$.', ['$8$', '$2$', '$-2$', '$-8$']],
+            ['$\\text{ƯCLN}(12; 20)$ bằng:', ['$4$', '$12$', '$2$', '$60$']],
+            ['Nhiệt độ lúc sáng là $-3\\,^\\circ\\text{C}$, đến trưa tăng $8\\,^\\circ\\text{C}$. Nhiệt độ lúc trưa là:', ['$5\\,^\\circ\\text{C}$', '$-5\\,^\\circ\\text{C}$', '$-11\\,^\\circ\\text{C}$', '$11\\,^\\circ\\text{C}$']],
+            ['Hai đường chéo của hình bình hành luôn có tính chất nào?', ['Bằng nhau', 'Vuông góc', 'Song song', 'Cắt nhau tại trung điểm mỗi đường']],
+            ['Hình vuông có bao nhiêu trục đối xứng?', ['$2$', '$1$', '$4$', '$0$']],
+            ['Hình thoi có hai đường chéo dài $6\\text{ cm}$ và $8\\text{ cm}$. Diện tích bằng:', ['$14\\text{ cm}^2$', '$48\\text{ cm}^2$', '$25\\text{ cm}^2$', '$24\\text{ cm}^2$']],
+            ['Tìm số tự nhiên $N$ thỏa mãn $180 < N < 537$ và khi chia $N$ cho $12, 18, 20$ đều thiếu $3$ đơn vị để chia hết.', ['$369$', '$357$', '$354$', '$360$']]
+          ]
+        },
+        {
+          no: '02', ans: ['A','C','A','A','C','C','B','D','D','B','D','B'],
+          sol12: 'Ghép từng cặp $2^{2k-1} + 2^{2k} = 2^{2k-1}\\cdot 3 \\vdots 3$. Còn dư một lũy thừa lẻ $2^9$ chia $3$ dư $2$.',
+          qs: [
+            ['Tập hợp các số nguyên $x$ thỏa mãn $-4 < x \\le 1$ là:', ['$\\{-3; -2; -1; 0; 1\\}$', '$\\{-3; -2; -1; 0\\}$', '$\\{-4; -3; -2; -1; 0\\}$', '$\\{-4; -3; -2; -1; 0; 1\\}$']],
+            ['Trong các số sau, số nào là số nguyên tố?', ['$12$', '$18$', '$19$', '$27$']],
+            ['Kết quả của phép tính $3^3 \\cdot 3^2$ là:', ['$3^5$', '$3^9$', '$3^1$', '$3^6$']],
+            ['Số đối của số $-9$ là:', ['$9$', '$-9$', '$10$', '$0$']],
+            ['Giá trị của biểu thức $(-4) \\cdot 9 + 4 \\cdot (9 + 2)$ là:', ['$18$', '$-8$', '$8$', '$0$']],
+            ['Tìm số nguyên $x$, biết $3(x - 4) = -18$.', ['$10$', '$2$', '$-2$', '$-10$']],
+            ['$\\text{BCNN}(12; 18)$ bằng:', ['$72$', '$36$', '$18$', '$6$']],
+            ['Nhiệt độ lúc sáng là $-4\\,^\\circ\\text{C}$, đến trưa tăng $9\\,^\\circ\\text{C}$. Nhiệt độ lúc trưa là:', ['$13\\,^\\circ\\text{C}$', '$-5\\,^\\circ\\text{C}$', '$-13\\,^\\circ\\text{C}$', '$5\\,^\\circ\\text{C}$']],
+            ['Hình lục giác đều có bao nhiêu cạnh?', ['$4$', '$8$', '$3$', '$6$']],
+            ['Hình chữ nhật có hai cạnh kề khác nhau có bao nhiêu trục đối xứng?', ['$1$', '$2$', '$4$', '$0$']],
+            ['Hình bình hành có đáy $9\\text{ cm}$, chiều cao tương ứng $4\\text{ cm}$. Diện tích bằng:', ['$13\\text{ cm}^2$', '$72\\text{ cm}^2$', '$38\\text{ cm}^2$', '$36\\text{ cm}^2$']],
+            ['Số dư khi chia $S = 2 + 2^2 + 2^3 + \\dots + 2^9$ cho $3$ là:', ['$1$', '$2$', '$0$', '$3$']]
+          ]
+        },
+        {
+          no: '03', ans: ['D','A','B','C','B','A','C','A','C','D','B','D'],
+          sol12: '$N + 5$ là bội chung của $15, 20, 24$. $\\text{BCNN}(15, 20, 24) = 120$. Trong khoảng $120 < N < 355$ chỉ có $N + 5 = 240 \\Rightarrow N = 235$.',
+          qs: [
+            ['Tập hợp các số nguyên $x$ thỏa mãn $-5 < x \\le 1$ là:', ['$\\{-5; -4; -3; -2; -1; 0; 1\\}$', '$\\{-5; -4; -3; -2; -1; 0\\}$', '$\\{-4; -3; -2; -1; 0\\}$', '$\\{-4; -3; -2; -1; 0; 1\\}$']],
+            ['Trong các số sau, số nào là số nguyên tố?', ['$23$', '$16$', '$24$', '$36$']],
+            ['Kết quả của phép tính $4^3 \\cdot 4^2$ là:', ['$4^9$', '$4^5$', '$4^1$', '$4^6$']],
+            ['Số đối của số $-10$ là:', ['$11$', '$-10$', '$10$', '$0$']],
+            ['Giá trị của biểu thức $(-5) \\cdot 10 + 5 \\cdot (10 + 2)$ là:', ['$-10$', '$10$', '$20$', '$0$']],
+            ['Tìm số nguyên $x$, biết $4(x - 5) = -28$.', ['$-2$', '$2$', '$12$', '$-12$']],
+            ['$\\text{ƯCLN}(24; 40)$ bằng:', ['$24$', '$120$', '$8$', '$4$']],
+            ['Nhiệt độ lúc sáng là $-5\\,^\\circ\\text{C}$, đến trưa tăng $10\\,^\\circ\\text{C}$. Nhiệt độ lúc trưa là:', ['$5\\,^\\circ\\text{C}$', '$-15\\,^\\circ\\text{C}$', '$15\\,^\\circ\\text{C}$', '$-5\\,^\\circ\\text{C}$']],
+            ['Trong hình thoi, hai đường chéo luôn có tính chất nào?', ['Không cắt nhau', 'Song song', 'Vuông góc với nhau', 'Bằng nhau']],
+            ['Tam giác đều có bao nhiêu trục đối xứng?', ['$1$', '$6$', '$2$', '$3$']],
+            ['Hình thang cân có hai đáy $10\\text{ cm}$ và $14\\text{ cm}$, chiều cao $5\\text{ cm}$. Diện tích bằng:', ['$120\\text{ cm}^2$', '$60\\text{ cm}^2$', '$64\\text{ cm}^2$', '$50\\text{ cm}^2$']],
+            ['Tìm số tự nhiên $N$ thỏa mãn $120 < N < 355$ và khi chia $N$ cho $15, 20, 24$ đều thiếu $5$ đơn vị để chia hết.', ['$250$', '$230$', '$240$', '$235$']]
+          ]
+        },
+        {
+          no: '04', ans: ['A','B','B','A','C','C','A','D','B','D','D','C'],
+          sol12: 'Ghép từng cặp $3^{2k-1} + 3^{2k} = 3^{2k-1}\\cdot 4 \\vdots 4$. Còn dư một số hạng lẻ $3^{13}$ chia $4$ dư $3$.',
+          qs: [
+            ['Tập hợp các số nguyên $x$ thỏa mãn $-6 < x \\le 1$ là:', ['$\\{-5; -4; -3; -2; -1; 0; 1\\}$', '$\\{-6; -5; -4; -3; -2; -1; 0\\}$', '$\\{-5; -4; -3; -2; -1; 0\\}$', '$\\{-6; -5; -4; -3; -2; -1; 0; 1\\}$']],
+            ['Trong các số sau, số nào là số nguyên tố?', ['$30$', '$29$', '$20$', '$45$']],
+            ['Kết quả của phép tính $5^3 \\cdot 5^2$ là:', ['$5^9$', '$5^5$', '$5^6$', '$5^1$']],
+            ['Số đối của số $-11$ là:', ['$11$', '$-11$', '$0$', '$12$']],
+            ['Giá trị của biểu thức $(-6) \\cdot 11 + 6 \\cdot (11 + 2)$ là:', ['$22$', '$-12$', '$12$', '$0$']],
+            ['Tìm số nguyên $x$, biết $5(x - 6) = -40$.', ['$2$', '$14$', '$-2$', '$-14$']],
+            ['$\\text{BCNN}(20; 30)$ bằng:', ['$60$', '$120$', '$10$', '$30$']],
+            ['Nhiệt độ lúc sáng là $-6\\,^\\circ\\text{C}$, đến trưa tăng $11\\,^\\circ\\text{C}$. Nhiệt độ lúc trưa là:', ['$17\\,^\\circ\\text{C}$', '$-5\\,^\\circ\\text{C}$', '$-17\\,^\\circ\\text{C}$', '$5\\,^\\circ\\text{C}$']],
+            ['Hình thang cân có hai đáy khác nhau luôn có tính chất nào?', ['Hai đáy bằng nhau', 'Hai cạnh bên bằng nhau', 'Bốn góc vuông', 'Bốn cạnh bằng nhau']],
+            ['Hình lục giác đều có bao nhiêu trục đối xứng?', ['$2$', '$4$', '$3$', '$6$']],
+            ['Hình thoi có hai đường chéo dài $12\\text{ cm}$ và $11\\text{ cm}$. Diện tích bằng:', ['$132\\text{ cm}^2$', '$67\\text{ cm}^2$', '$23\\text{ cm}^2$', '$66\\text{ cm}^2$']],
+            ['Số dư khi chia $S = 3 + 3^2 + 3^3 + \\dots + 3^{13}$ cho $4$ là:', ['$2$', '$0$', '$3$', '$1$']]
+          ]
+        },
+        {
+          no: '05', ans: ['C','C','C','D','A','A','B','B','B','A','D','D'],
+          sol12: '$N + 7$ là bội chung của $18, 24, 30$. $\\text{BCNN}(18, 24, 30) = 360$. Trong khoảng $360 < N < 1073$ chỉ có $N + 7 = 720 \\Rightarrow N = 713$.',
+          qs: [
+            ['Tập hợp các số nguyên $x$ thỏa mãn $-7 < x \\le 1$ là:', ['$\\{-7; -6; -5; -4; -3; -2; -1; 0\\}$', '$\\{-6; -5; -4; -3; -2; -1; 0\\}$', '$\\{-6; -5; -4; -3; -2; -1; 0; 1\\}$', '$\\{-7; -6; -5; -4; -3; -2; -1; 0; 1\\}$']],
+            ['Trong các số sau, số nào là số nguyên tố?', ['$36$', '$24$', '$31$', '$54$']],
+            ['Kết quả của phép tính $6^3 \\cdot 6^2$ là:', ['$6^9$', '$6^1$', '$6^5$', '$6^6$']],
+            ['Số đối của số $-12$ là:', ['$-12$', '$0$', '$13$', '$12$']],
+            ['Giá trị của biểu thức $(-7) \\cdot 12 + 7 \\cdot (12 + 2)$ là:', ['$14$', '$0$', '$-14$', '$24$']],
+            ['Tìm số nguyên $x$, biết $6(x - 7) = -54$.', ['$-2$', '$2$', '$-16$', '$16$']],
+            ['$\\text{ƯCLN}(36; 60)$ bằng:', ['$36$', '$12$', '$180$', '$6$']],
+            ['Nhiệt độ lúc sáng là $-7\\,^\\circ\\text{C}$, đến trưa tăng $12\\,^\\circ\\text{C}$. Nhiệt độ lúc trưa là:', ['$-19\\,^\\circ\\text{C}$', '$5\\,^\\circ\\text{C}$', '$19\\,^\\circ\\text{C}$', '$-5\\,^\\circ\\text{C}$']],
+            ['Mỗi góc của tam giác đều có số đo bằng bao nhiêu?', ['$120^\\circ$', '$60^\\circ$', '$90^\\circ$', '$45^\\circ$']],
+            ['Hình nào sau đây có tâm đối xứng?', ['Hình bình hành', 'Tam giác vuông', 'Hình thang cân có hai đáy khác nhau', 'Tam giác đều']],
+            ['Hình bình hành có đáy $12\\text{ cm}$, chiều cao tương ứng $7\\text{ cm}$. Diện tích bằng:', ['$19\\text{ cm}^2$', '$86\\text{ cm}^2$', '$168\\text{ cm}^2$', '$84\\text{ cm}^2$']],
+            ['Tìm số tự nhiên $N$ thỏa mãn $360 < N < 1073$ và khi chia $N$ cho $18, 24, 30$ đều thiếu $7$ đơn vị để chia hết.', ['$706$', '$720$', '$731$', '$713$']]
+          ]
+        },
+        {
+          no: '06', ans: ['C','A','D','D','A','B','C','C','A','B','D','B'],
+          sol12: 'Ghép từng cặp $4^{2k-1} + 4^{2k} = 4^{2k-1}\\cdot 5 \\vdots 5$. Còn dư một lũy thừa lẻ $4^{17}$ chia $5$ dư $4$.',
+          qs: [
+            ['Tập hợp các số nguyên $x$ thỏa mãn $-8 < x \\le 1$ là:', ['$\\{-8; -7; -6; -5; -4; -3; -2; -1; 0\\}$', '$\\{-7; -6; -5; -4; -3; -2; -1; 0\\}$', '$\\{-7; -6; -5; -4; -3; -2; -1; 0; 1\\}$', '$\\{-8; -7; -6; -5; -4; -3; -2; -1; 0; 1\\}$']],
+            ['Trong các số sau, số nào là số nguyên tố?', ['$37$', '$63$', '$28$', '$42$']],
+            ['Kết quả của phép tính $7^3 \\cdot 7^2$ là:', ['$7^9$', '$7^1$', '$7^6$', '$7^5$']],
+            ['Số đối của số $-13$ là:', ['$0$', '$14$', '$-13$', '$13$']],
+            ['Giá trị của biểu thức $(-8) \\cdot 13 + 8 \\cdot (13 + 2)$ là:', ['$16$', '$26$', '$-16$', '$0$']],
+            ['Tìm số nguyên $x$, biết $7(x - 8) = -70$.', ['$2$', '$-2$', '$-18$', '$18$']],
+            ['$\\text{BCNN}(28; 42)$ bằng:', ['$168$', '$42$', '$84$', '$14$']],
+            ['Nhiệt độ lúc sáng là $-8\\,^\\circ\\text{C}$, đến trưa tăng $13\\,^\\circ\\text{C}$. Nhiệt độ lúc trưa là:', ['$-5\\,^\\circ\\text{C}$', '$21\\,^\\circ\\text{C}$', '$5\\,^\\circ\\text{C}$', '$-21\\,^\\circ\\text{C}$']],
+            ['Hình nào luôn có bốn cạnh bằng nhau?', ['Hình thoi', 'Hình chữ nhật', 'Hình thang cân', 'Hình bình hành']],
+            ['Hình nào sau đây không có tâm đối xứng?', ['Hình chữ nhật', 'Tam giác đều', 'Hình vuông', 'Hình thoi']],
+            ['Hình thang cân có hai đáy $13\\text{ cm}$ và $17\\text{ cm}$, chiều cao $8\\text{ cm}$. Diện tích bằng:', ['$124\\text{ cm}^2$', '$104\\text{ cm}^2$', '$240\\text{ cm}^2$', '$120\\text{ cm}^2$']],
+            ['Số dư khi chia $S = 4 + 4^2 + 4^3 + \\dots + 4^{17}$ cho $5$ là:', ['$1$', '$4$', '$3$', '$0$']]
+          ]
+        },
+        {
+          no: '07', ans: ['C','D','D','A','A','B','B','B','D','C','C','A'],
+          sol12: '$N + 9$ là bội chung của $14, 21, 30$. $\\text{BCNN}(14, 21, 30) = 210$. Trong khoảng $210 < N < 621$ chỉ có $N + 9 = 420 \\Rightarrow N = 411$.',
+          qs: [
+            ['Tập hợp các số nguyên $x$ thỏa mãn $-9 < x \\le 1$ là:', ['$\\{-9; -8; -7; -6; -5; -4; -3; -2; -1; 0\\}$', '$\\{-9; -8; -7; -6; -5; -4; -3; -2; -1; 0; 1\\}$', '$\\{-8; -7; -6; -5; -4; -3; -2; -1; 0; 1\\}$', '$\\{-8; -7; -6; -5; -4; -3; -2; -1; 0\\}$']],
+            ['Trong các số sau, số nào là số nguyên tố?', ['$32$', '$72$', '$48$', '$41$']],
+            ['Kết quả của phép tính $8^3 \\cdot 8^2$ là:', ['$8^6$', '$8^1$', '$8^9$', '$8^5$']],
+            ['Số đối của số $-14$ là:', ['$14$', '$0$', '$-14$', '$15$']],
+            ['Giá trị của biểu thức $(-9) \\cdot 14 + 9 \\cdot (14 + 2)$ là:', ['$18$', '$-18$', '$0$', '$28$']],
+            ['Tìm số nguyên $x$, biết $8(x - 9) = -88$.', ['$20$', '$-2$', '$2$', '$-20$']],
+            ['$\\text{ƯCLN}(48; 80)$ bằng:', ['$240$', '$16$', '$8$', '$48$']],
+            ['Nhiệt độ lúc sáng là $-9\\,^\\circ\\text{C}$, đến trưa tăng $14\\,^\\circ\\text{C}$. Nhiệt độ lúc trưa là:', ['$23\\,^\\circ\\text{C}$', '$5\\,^\\circ\\text{C}$', '$-5\\,^\\circ\\text{C}$', '$-23\\,^\\circ\\text{C}$']],
+            ['Hai đường chéo của hình chữ nhật luôn có tính chất nào?', ['Không cắt nhau', 'Song song', 'Vuông góc', 'Bằng nhau']],
+            ['Hình thoi không phải hình vuông có bao nhiêu trục đối xứng?', ['$1$', '$0$', '$2$', '$4$']],
+            ['Hình thoi có hai đường chéo dài $18\\text{ cm}$ và $14\\text{ cm}$. Diện tích bằng:', ['$32\\text{ cm}^2$', '$127\\text{ cm}^2$', '$126\\text{ cm}^2$', '$252\\text{ cm}^2$']],
+            ['Tìm số tự nhiên $N$ thỏa mãn $210 < N < 621$ và khi chia $N$ cho $14, 21, 30$ đều thiếu $9$ đơn vị để chia hết.', ['$411$', '$402$', '$425$', '$420$']]
+          ]
+        },
+        {
+          no: '08', ans: ['B','D','A','B','D','C','B','A','C','D','C','A'],
+          sol12: 'Ghép từng cặp $5^{2k-1} + 5^{2k} = 5^{2k-1}\\cdot 6 \\vdots 6$. Còn dư một lũy thừa lẻ $5^{21}$ chia $6$ dư $5$.',
+          qs: [
+            ['Tập hợp các số nguyên $x$ thỏa mãn $-10 < x \\le 1$ là:', ['$\\{-10; -9; \\dots; 0; 1\\}$', '$\\{-9; -8; \\dots; 0; 1\\}$', '$\\{-10; -9; \\dots; 0\\}$', '$\\{-9; -8; \\dots; 0\\}$']],
+            ['Trong các số sau, số nào là số nguyên tố?', ['$81$', '$54$', '$36$', '$43$']],
+            ['Kết quả của phép tính $9^3 \\cdot 9^2$ là:', ['$9^5$', '$9^6$', '$9^1$', '$9^9$']],
+            ['Số đối của số $-15$ là:', ['$0$', '$15$', '$-15$', '$16$']],
+            ['Giá trị của biểu thức $(-10) \\cdot 15 + 10 \\cdot (15 + 2)$ là:', ['$-20$', '$30$', '$0$', '$20$']],
+            ['Tìm số nguyên $x$, biết $9(x - 10) = -108$.', ['$-22$', '$22$', '$-2$', '$2$']],
+            ['$\\text{BCNN}(36; 54)$ bằng:', ['$18$', '$108$', '$54$', '$216$']],
+            ['Nhiệt độ lúc sáng là $-10\\,^\\circ\\text{C}$, đến trưa tăng $15\\,^\\circ\\text{C}$. Nhiệt độ lúc trưa là:', ['$5\\,^\\circ\\text{C}$', '$25\\,^\\circ\\text{C}$', '$-25\\,^\\circ\\text{C}$', '$-5\\,^\\circ\\text{C}$']],
+            ['Hình nào luôn có bốn góc vuông?', ['Hình bình hành', 'Hình thoi', 'Hình chữ nhật', 'Hình thang cân']],
+            ['Hình thang cân có hai đáy khác nhau có bao nhiêu trục đối xứng?', ['$4$', '$2$', '$0$', '$1$']],
+            ['Hình bình hành có đáy $15\\text{ cm}$, chiều cao tương ứng $10\\text{ cm}$. Diện tích bằng:', ['$25\\text{ cm}^2$', '$152\\text{ cm}^2$', '$150\\text{ cm}^2$', '$300\\text{ cm}^2$']],
+            ['Số dư khi chia $S = 5 + 5^2 + 5^3 + \\dots + 5^{21}$ cho $6$ là:', ['$5$', '$4$', '$1$', '$0$']]
+          ]
+        },
+        {
+          no: '09', ans: ['C','D','A','C','D','C','A','B','D','B','A','B'],
+          sol12: '$N + 11$ là bội chung của $16, 24, 36$. $\\text{BCNN}(16, 24, 36) = 144$. Trong khoảng $144 < N < 421$ chỉ có $N + 11 = 288 \\Rightarrow N = 277$.',
+          qs: [
+            ['Tập hợp các số nguyên $x$ thỏa mãn $-11 < x \\le 1$ là:', ['$\\{-11; -10; \\dots; 0; 1\\}$', '$\\{-11; -10; \\dots; 0\\}$', '$\\{-10; -9; \\dots; 0; 1\\}$', '$\\{-10; -9; \\dots; 0\\}$']],
+            ['Trong các số sau, số nào là số nguyên tố?', ['$60$', '$90$', '$40$', '$47$']],
+            ['Kết quả của phép tính $10^3 \\cdot 10^2$ là:', ['$10^5$', '$10^9$', '$10^6$', '$10^1$']],
+            ['Số đối của số $-16$ là:', ['$0$', '$17$', '$16$', '$-16$']],
+            ['Giá trị của biểu thức $(-11) \\cdot 16 + 11 \\cdot (16 + 2)$ là:', ['$-22$', '$32$', '$0$', '$22$']],
+            ['Tìm số nguyên $x$, biết $10(x - 11) = -130$.', ['$-24$', '$24$', '$-2$', '$2$']],
+            ['$\\text{ƯCLN}(60; 100)$ bằng:', ['$20$', '$300$', '$10$', '$60$']],
+            ['Nhiệt độ lúc sáng là $-11\\,^\\circ\\text{C}$, đến trưa tăng $16\\,^\\circ\\text{C}$. Nhiệt độ lúc trưa là:', ['$27\\,^\\circ\\text{C}$', '$5\\,^\\circ\\text{C}$', '$-5\\,^\\circ\\text{C}$', '$-27\\,^\\circ\\text{C}$']],
+            ['Hình vuông có bao nhiêu đường chéo?', ['$1$', '$4$', '$3$', '$2$']],
+            ['Hình nào vừa có tâm đối xứng vừa có đúng $4$ trục đối xứng?', ['Hình lục giác đều', 'Hình vuông', 'Tam giác đều', 'Hình chữ nhật không vuông']],
+            ['Hình thang cân có hai đáy $16\\text{ cm}$ và $20\\text{ cm}$, chiều cao $11\\text{ cm}$. Diện tích bằng:', ['$198\\text{ cm}^2$', '$396\\text{ cm}^2$', '$176\\text{ cm}^2$', '$202\\text{ cm}^2$']],
+            ['Tìm số tự nhiên $N$ thỏa mãn $144 < N < 421$ và khi chia $N$ cho $16, 24, 36$ đều thiếu $11$ đơn vị để chia hết.', ['$293$', '$277$', '$266$', '$288$']]
+          ]
+        },
+        {
+          no: '10', ans: ['B','B','C','B','A','A','D','C','A','C','D','D'],
+          sol12: 'Ghép từng cặp $6^{2k-1} + 6^{2k} = 6^{2k-1}\\cdot 7 \\vdots 7$. Còn dư một lũy thừa lẻ $6^{25}$ chia $7$ dư $6$.',
+          qs: [
+            ['Tập hợp các số nguyên $x$ thỏa mãn $-12 < x \\le 1$ là:', ['$\\{-12; -11; \\dots; 0\\}$', '$\\{-11; -10; \\dots; 0; 1\\}$', '$\\{-12; -11; \\dots; 0; 1\\}$', '$\\{-11; -10; \\dots; 0\\}$']],
+            ['Trong các số sau, số nào là số nguyên tố?', ['$44$', '$53$', '$66$', '$99$']],
+            ['Kết quả của phép tính $11^3 \\cdot 11^2$ là:', ['$11^9$', '$11^6$', '$11^5$', '$11^1$']],
+            ['Số đối của số $-17$ là:', ['$-17$', '$17$', '$0$', '$18$']],
+            ['Giá trị của biểu thức $(-12) \\cdot 17 + 12 \\cdot (17 + 2)$ là:', ['$24$', '$0$', '$-24$', '$34$']],
+            ['Tìm số nguyên $x$, biết $11(x - 12) = -154$.', ['$-2$', '$-26$', '$26$', '$2$']],
+            ['$\\text{BCNN}(44; 66)$ bằng:', ['$66$', '$22$', '$264$', '$132$']],
+            ['Nhiệt độ lúc sáng là $-12\\,^\\circ\\text{C}$, đến trưa tăng $17\\,^\\circ\\text{C}$. Nhiệt độ lúc trưa là:', ['$-29\\,^\\circ\\text{C}$', '$-5\\,^\\circ\\text{C}$', '$5\\,^\\circ\\text{C}$', '$29\\,^\\circ\\text{C}$']],
+            ['Hình nào có đúng ba cạnh bằng nhau và ba góc bằng nhau?', ['Tam giác đều', 'Hình thoi', 'Hình vuông', 'Hình lục giác đều']],
+            ['Tâm đối xứng của hình chữ nhật là điểm nào?', ['Một điểm bất kì trên cạnh', 'Trung điểm một cạnh', 'Giao điểm hai đường chéo', 'Một đỉnh']],
+            ['Hình thoi có hai đường chéo dài $24\\text{ cm}$ và $17\\text{ cm}$. Diện tích bằng:', ['$41\\text{ cm}^2$', '$408\\text{ cm}^2$', '$205\\text{ cm}^2$', '$204\\text{ cm}^2$']],
+            ['Số dư khi chia $S = 6 + 6^2 + 6^3 + \\dots + 6^{25}$ cho $7$ là:', ['$5$', '$1$', '$0$', '$6$']]
+          ]
+        }
+      ];
+
+      return raw.map(d => ({
+        id: `exam-6-hk1-${d.no}`,
+        grade: 6,
+        term: 'HK1',
+        title: `Đề Ôn Tập Cuối Học Kì I – Toán 6 (Đề số ${d.no})`,
+        description: '12 câu trắc nghiệm chuẩn cấu trúc HKI Toán 6, kèm hướng dẫn giải câu vận dụng cao.',
+        questions: d.qs.map((q, idx) => ({
+          q: q[0],
+          options: q[1],
+          answer: ['A', 'B', 'C', 'D'].indexOf(d.ans[idx]),
+          explanation: idx === 11 ? d.sol12 : `Đáp án đúng là ${d.ans[idx]}: ${q[1][['A', 'B', 'C', 'D'].indexOf(d.ans[idx])]}.`
+        }))
+      }));
+    }
+
+    function buildToan7HK1Exams() {
+      const raw = [
+        {
+          no: '01', ans: ['C','B','A','C','A','C','B','D','D','B','A','D'],
+          sol12: '$|2x - 7| + |2x + 3| = |7 - 2x| + |2x + 3| \\ge |7 - 2x + 2x + 3| = 10$. Vậy GTNN của biểu thức là $10 - 4 = 6$ (đạt khi $-\\frac{3}{2} \\le x \\le \\frac{7}{2}$).',
+          qs: [
+            ['Số đối của số hữu tỉ $-\\frac{3}{5}$ là', ['$-\\frac{3}{5}$', '$\\frac{5}{3}$', '$\\frac{3}{5}$', '$-\\frac{5}{3}$']],
+            ['Kết quả của phép tính $\\frac{3}{5} - \\frac{1}{5}$ là', ['$\\frac{3}{5}$', '$\\frac{2}{5}$', '$\\frac{1}{3}$', '$\\frac{4}{5}$']],
+            ['Viết $(-3)^2 \\cdot (-3)^2$ dưới dạng một lũy thừa cơ số $-3$.', ['$(-3)^4$', '$(-3)^5$', '$(-3)^6$', '$(-3)^3$']],
+            ['Căn bậc hai số học của $4$ là', ['$5$', '$-2$', '$2$', '$4$']],
+            ['Trong các số sau, số nào là số vô tỉ?', ['$\\sqrt{2}$', '$\\sqrt{4}$', '$0,(3)$', '$-\\frac{2}{7}$']],
+            ['Giá trị của $|-5| - |2|$ là', ['$7$', '$0$', '$3$', '$-3$']],
+            ['Dữ liệu nào sau đây là dữ liệu định lượng?', ['Tên các tổ trong lớp', 'Số sách mỗi bạn đã đọc', 'Màu sắc yêu thích', 'Môn thể thao yêu thích']],
+            ['Biểu đồ hình quạt tròn cho biết $20\\%$ trong $200$ học sinh thích bóng đá. Số học sinh thích bóng đá là', ['$50$', '$30$', '$60$', '$40$']],
+            ['Hai góc kề bù, một góc bằng $35^\\circ$. Góc còn lại bằng', ['$55^\\circ$', '$110^\\circ$', '$35^\\circ$', '$145^\\circ$']],
+            ['Tam giác $ABC$ cân tại $A$, góc $B$ bằng $50^\\circ$. Số đo góc $A$ là', ['$130^\\circ$', '$80^\\circ$', '$100^\\circ$', '$50^\\circ$']],
+            ['Cho $AB = DE, AC = DF$ và $\\widehat{BAC} = \\widehat{EDF}$. Hai tam giác $ABC$ và $DEF$ bằng nhau theo trường hợp nào?', ['Cạnh – góc – cạnh', 'Góc – cạnh – góc', 'Cạnh – cạnh – cạnh', 'Chỉ có hai góc bằng nhau']],
+            ['Giá trị nhỏ nhất của $|2x - 7| + |2x + 3| - 4$ với $x \\in \\mathbb{R}$ là', ['$4$', '$10$', '$0$', '$6$']]
+          ]
+        },
+        {
+          no: '02', ans: ['D','D','B','A','C','A','B','A','D','C','C','B'],
+          sol12: '$3S - S = 3^{2027} - 1 \\Rightarrow 2S + 1 = 3^{2027}$, nên $n = 2027$.',
+          qs: [
+            ['Số lớn nhất trong các số $-\\frac{4}{6}; 0; \\frac{4}{6}; -\\frac{6}{4}$ là', ['$-\\frac{3}{2}$', '$-\\frac{2}{3}$', '$0$', '$\\frac{2}{3}$']],
+            ['Kết quả của phép tính $\\left(-\\frac{4}{6}\\right) \\cdot \\frac{6}{4}$ là', ['$1$', '$-2$', '$0$', '$-1$']],
+            ['Tìm $x$, biết $x + \\frac{4}{6} = 2$.', ['$-\\frac{4}{3}$', '$\\frac{4}{3}$', '$\\frac{2}{3}$', '$\\frac{8}{3}$']],
+            ['Căn bậc hai số học của $9$ là', ['$3$', '$-3$', '$7$', '$9$']],
+            ['Số thập phân $0,272727\\dots$ được viết gọn là', ['$0,(72)$', '$0,(2)$', '$0,(27)$', '$0,2(7)$']],
+            ['Giá trị của $|-6| - |3|$ là', ['$3$', '$0$', '$-3$', '$9$']],
+            ['Biểu đồ nào thích hợp để biểu diễn sự thay đổi nhiệt độ theo từng tháng?', ['Biểu đồ hình quạt tròn', 'Biểu đồ đoạn thẳng', 'Sơ đồ cây', 'Biểu đồ tranh không theo thời gian']],
+            ['Biểu đồ hình quạt tròn cho biết $25\\%$ trong $220$ học sinh thích bóng đá. Số học sinh thích bóng đá là', ['$55$', '$45$', '$65$', '$75$']],
+            ['Hai đường thẳng song song bị cắt bởi một đường thẳng. Một góc bằng $39^\\circ$. Góc so le trong với nó bằng', ['$141^\\circ$', '$78^\\circ$', '$51^\\circ$', '$39^\\circ$']],
+            ['Tam giác $ABC$ cân tại $A$, góc $B$ bằng $51^\\circ$. Số đo góc $A$ là', ['$102^\\circ$', '$51^\\circ$', '$78^\\circ$', '$129^\\circ$']],
+            ['Điểm $M$ thuộc đường trung trực của $AB$, $MA = 7\\text{ cm}$. Độ dài $MB$ bằng', ['$8\\text{ cm}$', '$6\\text{ cm}$', '$7\\text{ cm}$', '$14\\text{ cm}$']],
+            ['Cho $S = 1 + 3 + 3^2 + \\dots + 3^{2026}$. Nếu $2S + 1 = 3^n$ thì $n$ bằng', ['$2028$', '$2027$', '$2025$', '$2026$']]
+          ]
+        },
+        {
+          no: '03', ans: ['B','D','C','D','B','A','B','A','C','A','D','C'],
+          sol12: 'Tách $\\frac{1}{k(k+1)} = \\frac{1}{k} - \\frac{1}{k+1}$. Khi đó $S = 1 - \\frac{1}{50} = \\frac{49}{50}$.',
+          qs: [
+            ['Tập hợp các số hữu tỉ được kí hiệu là', ['$\\mathbb{R}$', '$\\mathbb{Q}$', '$\\mathbb{N}$', '$\\mathbb{Z}$']],
+            ['Kết quả của phép tính $\\frac{5}{7} - \\frac{1}{7}$ là', ['$\\frac{1}{2}$', '$\\frac{6}{7}$', '$\\frac{5}{7}$', '$\\frac{4}{7}$']],
+            ['Viết $(-3)^4 \\cdot (-3)^4$ dưới dạng một lũy thừa cơ số $-3$.', ['$(-3)^9$', '$(-3)^{10}$', '$(-3)^8$', '$(-3)^7$']],
+            ['Căn bậc hai số học của $16$ là', ['$-4$', '$16$', '$9$', '$4$']],
+            ['Trong các số sau, số nào là số vô tỉ?', ['$0,(3)$', '$\\sqrt{5}$', '$-\\frac{2}{7}$', '$\\sqrt{16}$']],
+            ['Giá trị của $|-7| - |4|$ là', ['$3$', '$0$', '$-3$', '$11$']],
+            ['Dữ liệu nào sau đây là dữ liệu định lượng?', ['Màu sắc yêu thích', 'Số sách mỗi bạn đã đọc', 'Môn thể thao yêu thích', 'Tên các tổ trong lớp']],
+            ['Biểu đồ hình quạt tròn cho biết $30\\%$ trong $240$ học sinh thích bóng đá. Số học sinh thích bóng đá là', ['$72$', '$82$', '$92$', '$62$']],
+            ['Hai góc kề bù, một góc bằng $43^\\circ$. Góc còn lại bằng', ['$94^\\circ$', '$47^\\circ$', '$137^\\circ$', '$43^\\circ$']],
+            ['Tam giác $ABC$ cân tại $A$, góc $B$ bằng $52^\\circ$. Số đo góc $A$ là', ['$76^\\circ$', '$52^\\circ$', '$104^\\circ$', '$128^\\circ$']],
+            ['Cho $AB = DE, AC = DF$ và $\\widehat{BAC} = \\widehat{EDF}$. Hai tam giác $ABC$ và $DEF$ bằng nhau theo trường hợp nào?', ['Chỉ có hai góc bằng nhau', 'Cạnh – cạnh – cạnh', 'Góc – cạnh – góc', 'Cạnh – góc – cạnh']],
+            ['Tổng $S = \\frac{1}{1\\cdot 2} + \\frac{1}{2\\cdot 3} + \\dots + \\frac{1}{49\\cdot 50}$ bằng', ['$\\frac{1}{50}$', '$\\frac{50}{49}$', '$\\frac{49}{50}$', '$1$']]
+          ]
+        },
+        {
+          no: '04', ans: ['B','C','A','A','A','D','B','D','D','B','C','C'],
+          sol12: 'Đưa về cùng cơ số $2$: $8^{40} = 2^{120}$, $4^{61} = 2^{122}$, $2^{119}$, $16^{30} = 2^{120}$. Vậy số lớn nhất là $4^{61}$.',
+          qs: [
+            ['Số đối của số hữu tỉ $-\\frac{6}{8}$ là', ['$\\frac{4}{3}$', '$\\frac{3}{4}$', '$-\\frac{3}{4}$', '$-\\frac{4}{3}$']],
+            ['Kết quả của phép tính $\\left(-\\frac{6}{8}\\right) \\cdot \\frac{8}{6}$ là', ['$-2$', '$1$', '$-1$', '$0$']],
+            ['Tìm $x$, biết $x + \\frac{6}{8} = 2$.', ['$\\frac{5}{4}$', '$-\\frac{5}{4}$', '$\\frac{11}{4}$', '$\\frac{3}{4}$']],
+            ['Căn bậc hai số học của $25$ là', ['$5$', '$-5$', '$11$', '$25$']],
+            ['Số thập phân $0,474747\\dots$ được viết gọn là', ['$0,(47)$', '$0,(4)$', '$0,4(7)$', '$0,(74)$']],
+            ['Giá trị của $|-8| - |5|$ là', ['$13$', '$-3$', '$0$', '$3$']],
+            ['Biểu đồ nào thích hợp để biểu diễn sự thay đổi nhiệt độ theo từng tháng?', ['Sơ đồ cây', 'Biểu đồ đoạn thẳng', 'Biểu đồ tranh không theo thời gian', 'Biểu đồ hình quạt tròn']],
+            ['Biểu đồ hình quạt tròn cho biết $35\\%$ trong $260$ học sinh thích bóng đá. Số học sinh thích bóng đá là', ['$101$', '$111$', '$81$', '$91$']],
+            ['Hai đường thẳng song song bị cắt bởi một đường thẳng. Một góc bằng $47^\\circ$. Góc so le trong với nó bằng', ['$43^\\circ$', '$94^\\circ$', '$133^\\circ$', '$47^\\circ$']],
+            ['Tam giác $ABC$ cân tại $A$, góc $B$ bằng $53^\\circ$. Số đo góc $A$ là', ['$106^\\circ$', '$74^\\circ$', '$127^\\circ$', '$53^\\circ$']],
+            ['Điểm $M$ thuộc đường trung trực của $AB$, $MA = 9\\text{ cm}$. Độ dài $MB$ bằng', ['$8\\text{ cm}$', '$18\\text{ cm}$', '$9\\text{ cm}$', '$10\\text{ cm}$']],
+            ['Trong các số $8^{40}, 4^{61}, 2^{119}, 16^{30}$, số lớn nhất là', ['$2^{119}$', '$16^{30}$', '$4^{61}$', '$8^{40}$']]
+          ]
+        },
+        {
+          no: '05', ans: ['D','C','A','C','A','D','D','C','A','B','B','B'],
+          sol12: 'Vì $(3x-2)^{2026} \\ge 0$ và $|y - 3x + 1| \\ge 0$ nên $3x = 2 \\Rightarrow x = \\frac{2}{3}$ và $y = 3x - 1 = 1$. Tổng $x + y = \\frac{5}{3}$.',
+          qs: [
+            ['Số lớn nhất trong các số $-\\frac{7}{9}; 0; \\frac{7}{9}; -\\frac{9}{7}$ là', ['$-\\frac{7}{9}$', '$0$', '$-\\frac{9}{7}$', '$\\frac{7}{9}$']],
+            ['Kết quả của phép tính $\\frac{7}{9} - \\frac{1}{9}$ là', ['$\\frac{3}{5}$', '$\\frac{7}{9}$', '$\\frac{2}{3}$', '$\\frac{8}{9}$']],
+            ['Viết $(-3)^2 \\cdot (-3)^3$ dưới dạng một lũy thừa cơ số $-3$.', ['$(-3)^5$', '$(-3)^6$', '$(-3)^7$', '$(-3)^4$']],
+            ['Căn bậc hai số học của $36$ là', ['$13$', '$-6$', '$6$', '$36$']],
+            ['Trong các số sau, số nào là số vô tỉ?', ['$\\sqrt{7}$', '$0,(3)$', '$\\sqrt{36}$', '$-\\frac{2}{7}$']],
+            ['Giá trị của $|-9| - |6|$ là', ['$-3$', '$15$', '$0$', '$3$']],
+            ['Dữ liệu nào sau đây là dữ liệu định lượng?', ['Môn thể thao yêu thích', 'Tên các tổ trong lớp', 'Màu sắc yêu thích', 'Số sách mỗi bạn đã đọc']],
+            ['Biểu đồ hình quạt tròn cho biết $40\\%$ trong $280$ học sinh thích bóng đá. Số học sinh thích bóng đá là', ['$102$', '$132$', '$112$', '$122$']],
+            ['Hai góc kề bù, một góc bằng $51^\\circ$. Góc còn lại bằng', ['$129^\\circ$', '$51^\\circ$', '$39^\\circ$', '$78^\\circ$']],
+            ['Tam giác $ABC$ cân tại $A$, góc $B$ bằng $54^\\circ$. Số đo góc $A$ là', ['$54^\\circ$', '$72^\\circ$', '$126^\\circ$', '$108^\\circ$']],
+            ['Cho $AB = DE, AC = DF$ và $\\widehat{BAC} = \\widehat{EDF}$. Hai tam giác $ABC$ và $DEF$ bằng nhau theo trường hợp nào?', ['Chỉ có hai góc bằng nhau', 'Cạnh – góc – cạnh', 'Góc – cạnh – góc', 'Cạnh – cạnh – cạnh']],
+            ['Biết $(3x - 2)^{2026} + |y - 3x + 1| = 0$. Giá trị $x + y$ bằng', ['$-\\frac{1}{3}$', '$\\frac{5}{3}$', '$1$', '$\\frac{2}{3}$']]
+          ]
+        },
+        {
+          no: '06', ans: ['C','A','B','D','D','B','A','C','B','A','C','D'],
+          sol12: 'Với $x \\in \\mathbb{Z}$, $2x - 5$ là số nguyên lẻ nên $|2x - 5| \\ge 1$ (đạt tại $x = 2$ hoặc $x = 3$). GTLN là $\\frac{12}{1 + 3} = 3$.',
+          qs: [
+            ['Tập hợp các số hữu tỉ được kí hiệu là', ['$\\mathbb{Z}$', '$\\mathbb{N}$', '$\\mathbb{Q}$', '$\\mathbb{R}$']],
+            ['Kết quả của phép tính $\\left(-\\frac{8}{10}\\right) \\cdot \\frac{10}{8}$ là', ['$-1$', '$1$', '$-2$', '$0$']],
+            ['Tìm $x$, biết $x + \\frac{8}{10} = 2$.', ['$\\frac{14}{5}$', '$\\frac{6}{5}$', '$-\\frac{6}{5}$', '$\\frac{4}{5}$']],
+            ['Căn bậc hai số học của $49$ là', ['$49$', '$-7$', '$15$', '$7$']],
+            ['Số thập phân $0,676767\\dots$ được viết gọn là', ['$0,(76)$', '$0,6(7)$', '$0,(6)$', '$0,(67)$']],
+            ['Giá trị của $|-10| - |7|$ là', ['$0$', '$3$', '$-3$', '$17$']],
+            ['Biểu đồ nào thích hợp để biểu diễn sự thay đổi nhiệt độ theo từng tháng?', ['Biểu đồ đoạn thẳng', 'Biểu đồ tranh không theo thời gian', 'Biểu đồ hình quạt tròn', 'Sơ đồ cây']],
+            ['Biểu đồ hình quạt tròn cho biết $20\\%$ trong $300$ học sinh thích bóng đá. Số học sinh thích bóng đá là', ['$70$', '$50$', '$60$', '$80$']],
+            ['Hai đường thẳng song song bị cắt bởi một đường thẳng. Một góc bằng $55^\\circ$. Góc so le trong với nó bằng', ['$110^\\circ$', '$55^\\circ$', '$35^\\circ$', '$125^\\circ$']],
+            ['Tam giác $ABC$ cân tại $A$, góc $B$ bằng $55^\\circ$. Số đo góc $A$ là', ['$70^\\circ$', '$110^\\circ$', '$55^\\circ$', '$125^\\circ$']],
+            ['Điểm $M$ thuộc đường trung trực của $AB$, $MA = 11\\text{ cm}$. Độ dài $MB$ bằng', ['$22\\text{ cm}$', '$12\\text{ cm}$', '$11\\text{ cm}$', '$10\\text{ cm}$']],
+            ['Giá trị lớn nhất của $\\frac{12}{|2x - 5| + 3}$ với $x \\in \\mathbb{Z}$ là', ['$6$', '$4$', '$2$', '$3$']]
+          ]
+        },
+        {
+          no: '07', ans: ['D','D','C','D','C','C','B','B','B','A','A','A'],
+          sol12: 'Viết $\\frac{x + 7}{x - 2} = 1 + \\frac{9}{x - 2}$. Xét các ước của $9$ là $\\pm 1, \\pm 3, \\pm 9$; chỉ có ba ước dương $1, 3, 9$ cho giá trị nguyên dương ($x \\in \\{3; 5; 11\\}$).',
+          qs: [
+            ['Số đối của số hữu tỉ $-\\frac{9}{11}$ là', ['$-\\frac{9}{11}$', '$\\frac{11}{9}$', '$-\\frac{11}{9}$', '$\\frac{9}{11}$']],
+            ['Kết quả của phép tính $\\frac{9}{11} - \\frac{1}{11}$ là', ['$\\frac{9}{11}$', '$\\frac{2}{3}$', '$\\frac{10}{11}$', '$\\frac{8}{11}$']],
+            ['Viết $(-3)^4 \\cdot (-3)^2$ dưới dạng một lũy thừa cơ số $-3$.', ['$(-3)^8$', '$(-3)^7$', '$(-3)^6$', '$(-3)^5$']],
+            ['Căn bậc hai số học của $64$ là', ['$17$', '$64$', '$-8$', '$8$']],
+            ['Trong các số sau, số nào là số vô tỉ?', ['$-\\frac{2}{7}$', '$0,(3)$', '$\\sqrt{10}$', '$\\sqrt{64}$']],
+            ['Giá trị của $|-11| - |8|$ là', ['$-3$', '$19$', '$3$', '$0$']],
+            ['Dữ liệu nào sau đây là dữ liệu định lượng?', ['Màu sắc yêu thích', 'Số sách mỗi bạn đã đọc', 'Tên các tổ trong lớp', 'Môn thể thao yêu thích']],
+            ['Biểu đồ hình quạt tròn cho biết $25\\%$ trong $320$ học sinh thích bóng đá. Số học sinh thích bóng đá là', ['$70$', '$80$', '$90$', '$100$']],
+            ['Hai góc kề bù, một góc bằng $59^\\circ$. Góc còn lại bằng', ['$31^\\circ$', '$121^\\circ$', '$59^\\circ$', '$62^\\circ$']],
+            ['Tam giác $ABC$ cân tại $A$, góc $B$ bằng $56^\\circ$. Số đo góc $A$ là', ['$68^\\circ$', '$124^\\circ$', '$56^\\circ$', '$112^\\circ$']],
+            ['Cho $AB = DE, AC = DF$ và $\\widehat{BAC} = \\widehat{EDF}$. Hai tam giác $ABC$ và $DEF$ bằng nhau theo trường hợp nào?', ['Cạnh – góc – cạnh', 'Chỉ có hai góc bằng nhau', 'Góc – cạnh – góc', 'Cạnh – cạnh – cạnh']],
+            ['Có bao nhiêu số nguyên $x$ để $\\frac{x + 7}{x - 2}$ là số nguyên dương?', ['$3$', '$6$', '$2$', '$4$']]
+          ]
+        },
+        {
+          no: '08', ans: ['C','B','D','B','C','D','A','D','B','A','C','A'],
+          sol12: '$|x - 2| + |x - 8| = |x - 2| + |8 - x| \\ge 6$. Dấu bằng xảy ra khi $2 \\le x \\le 8$. Tổng $7$ số nguyên $2 + 3 + 4 + 5 + 6 + 7 + 8 = 35$.',
+          qs: [
+            ['Số lớn nhất trong các số $-\\frac{10}{12}; 0; \\frac{10}{12}; -\\frac{12}{10}$ là', ['$-\\frac{6}{5}$', '$0$', '$\\frac{5}{6}$', '$-\\frac{5}{6}$']],
+            ['Kết quả của phép tính $\\left(-\\frac{10}{12}\\right) \\cdot \\frac{12}{10}$ là', ['$-2$', '$-1$', '$0$', '$1$']],
+            ['Tìm $x$, biết $x + \\frac{10}{12} = 2$.', ['$\\frac{17}{6}$', '$-\\frac{7}{6}$', '$\\frac{5}{6}$', '$\\frac{7}{6}$']],
+            ['Căn bậc hai số học của $81$ là', ['$19$', '$9$', '$-9$', '$81$']],
+            ['Số thập phân $0,878787\\dots$ được viết gọn là', ['$0,8(7)$', '$0,(78)$', '$0,(87)$', '$0,(8)$']],
+            ['Giá trị của $|-12| - |9|$ là', ['$21$', '$-3$', '$0$', '$3$']],
+            ['Biểu đồ nào thích hợp để biểu diễn sự thay đổi nhiệt độ theo từng tháng?', ['Biểu đồ đoạn thẳng', 'Biểu đồ hình quạt tròn', 'Biểu đồ tranh không theo thời gian', 'Sơ đồ cây']],
+            ['Biểu đồ hình quạt tròn cho biết $30\\%$ trong $340$ học sinh thích bóng đá. Số học sinh thích bóng đá là', ['$92$', '$122$', '$112$', '$102$']],
+            ['Hai đường thẳng song song bị cắt bởi một đường thẳng. Một góc bằng $63^\\circ$. Góc so le trong với nó bằng', ['$126^\\circ$', '$63^\\circ$', '$27^\\circ$', '$117^\\circ$']],
+            ['Tam giác $ABC$ cân tại $A$, góc $B$ bằng $57^\\circ$. Số đo góc $A$ là', ['$66^\\circ$', '$57^\\circ$', '$123^\\circ$', '$114^\\circ$']],
+            ['Điểm $M$ thuộc đường trung trực của $AB$, $MA = 13\\text{ cm}$. Độ dài $MB$ bằng', ['$12\\text{ cm}$', '$14\\text{ cm}$', '$13\\text{ cm}$', '$26\\text{ cm}$']],
+            ['Tổng các số nguyên $x$ thỏa mãn $|x - 2| + |x - 8| = 6$ là', ['$35$', '$24$', '$30$', '$42$']]
+          ]
+        },
+        {
+          no: '09', ans: ['B','D','A','C','A','D','D','A','C','B','B','C'],
+          sol12: 'Nhóm từng $3$ số hạng liên tiếp: $2 + 2^2 + 2^3 = 14 \\vdots 7$. Vì $2025 \\vdots 3$ nên toàn bộ tổng $A$ chia hết cho $7$, số dư là $0$.',
+          qs: [
+            ['Tập hợp các số hữu tỉ được kí hiệu là', ['$\\mathbb{R}$', '$\\mathbb{Q}$', '$\\mathbb{N}$', '$\\mathbb{Z}$']],
+            ['Kết quả của phép tính $\\frac{11}{13} - \\frac{1}{13}$ là', ['$\\frac{11}{13}$', '$\\frac{5}{7}$', '$\\frac{12}{13}$', '$\\frac{10}{13}$']],
+            ['Viết $(-3)^2 \\cdot (-3)^4$ dưới dạng một lũy thừa cơ số $-3$.', ['$(-3)^6$', '$(-3)^7$', '$(-3)^5$', '$(-3)^8$']],
+            ['Căn bậc hai số học của $100$ là', ['$100$', '$21$', '$10$', '$-10$']],
+            ['Trong các số sau, số nào là số vô tỉ?', ['$\\sqrt{12}$', '$\\sqrt{100}$', '$0,(3)$', '$-\\frac{2}{7}$']],
+            ['Giá trị của $|-13| - |10|$ là', ['$23$', '$-3$', '$0$', '$3$']],
+            ['Dữ liệu nào sau đây là dữ liệu định lượng?', ['Màu sắc yêu thích', 'Môn thể thao yêu thích', 'Tên các tổ trong lớp', 'Số sách mỗi bạn đã đọc']],
+            ['Biểu đồ hình quạt tròn cho biết $35\\%$ trong $360$ học sinh thích bóng đá. Số học sinh thích bóng đá là', ['$126$', '$136$', '$146$', '$116$']],
+            ['Hai góc kề bù, một góc bằng $67^\\circ$. Góc còn lại bằng', ['$46^\\circ$', '$23^\\circ$', '$113^\\circ$', '$67^\\circ$']],
+            ['Tam giác $ABC$ cân tại $A$, góc $B$ bằng $58^\\circ$. Số đo góc $A$ là', ['$122^\\circ$', '$64^\\circ$', '$58^\\circ$', '$116^\\circ$']],
+            ['Cho $AB = DE, AC = DF$ và $\\widehat{BAC} = \\widehat{EDF}$. Hai tam giác $ABC$ và $DEF$ bằng nhau theo trường hợp nào?', ['Góc – cạnh – góc', 'Cạnh – góc – cạnh', 'Chỉ có hai góc bằng nhau', 'Cạnh – cạnh – cạnh']],
+            ['Cho $A = 2 + 2^2 + \\dots + 2^{2025}$. Số dư khi chia $A$ cho $7$ là', ['$6$', '$2$', '$0$', '$1$']]
+          ]
+        },
+        {
+          no: '10', ans: ['C','B','D','B','A','C','D','D','A','B','C','A'],
+          sol12: 'Xét $3$ khoảng theo $-4$ và $1$: $|x - 1| + |x + 4| \\le 9 \\Leftrightarrow -6 \\le x \\le 3$. Có $3 - (-6) + 1 = 10$ số nguyên.',
+          qs: [
+            ['Số đối của số hữu tỉ $-\\frac{12}{14}$ là', ['$-\\frac{6}{7}$', '$\\frac{7}{6}$', '$\\frac{6}{7}$', '$-\\frac{7}{6}$']],
+            ['Kết quả của phép tính $\\left(-\\frac{12}{14}\\right) \\cdot \\frac{14}{12}$ là', ['$1$', '$-1$', '$-2$', '$0$']],
+            ['Tìm $x$, biết $x + \\frac{12}{14} = 2$.', ['$-\\frac{8}{7}$', '$\\frac{6}{7}$', '$\\frac{20}{7}$', '$\\frac{8}{7}$']],
+            ['Căn bậc hai số học của $121$ là', ['$121$', '$11$', '$-11$', '$23$']],
+            ['Số thập phân $0,107107107\\dots$ được viết gọn là', ['$0,(107)$', '$0,(10)$', '$0,10(7)$', '$0,(710)$']],
+            ['Giá trị của $|-14| - |11|$ là', ['$-3$', '$25$', '$3$', '$0$']],
+            ['Biểu đồ nào thích hợp để biểu diễn sự thay đổi nhiệt độ theo từng tháng?', ['Biểu đồ hình quạt tròn', 'Biểu đồ tranh không theo thời gian', 'Sơ đồ cây', 'Biểu đồ đoạn thẳng']],
+            ['Biểu đồ hình quạt tròn cho biết $40\\%$ trong $380$ học sinh thích bóng đá. Số học sinh thích bóng đá là', ['$162$', '$142$', '$172$', '$152$']],
+            ['Hai đường thẳng song song bị cắt bởi một đường thẳng. Một góc bằng $71^\\circ$. Góc so le trong với nó bằng', ['$71^\\circ$', '$109^\\circ$', '$19^\\circ$', '$142^\\circ$']],
+            ['Tam giác $ABC$ cân tại $A$, góc $B$ bằng $59^\\circ$. Số đo góc $A$ là', ['$121^\\circ$', '$62^\\circ$', '$59^\\circ$', '$118^\\circ$']],
+            ['Điểm $M$ thuộc đường trung trực của $AB$, $MA = 15\\text{ cm}$. Độ dài $MB$ bằng', ['$30\\text{ cm}$', '$16\\text{ cm}$', '$15\\text{ cm}$', '$14\\text{ cm}$']],
+            ['Có bao nhiêu số nguyên $x$ thỏa mãn $|x - 1| + |x + 4| \\le 9$?', ['$10$', '$8$', '$9$', '$11$']]
+          ]
+        }
+      ];
+
+      return raw.map(d => ({
+        id: `exam-7-hk1-${d.no}`,
+        grade: 7,
+        term: 'HK1',
+        title: `Đề Ôn Tập Cuối Học Kì I – Toán 7 (Đề số ${d.no})`,
+        description: '12 câu trắc nghiệm chuẩn cấu trúc HKI Toán 7, kèm hướng dẫn giải chi tiết câu 12.',
+        questions: d.qs.map((q, idx) => ({
+          q: q[0],
+          options: q[1],
+          answer: ['A', 'B', 'C', 'D'].indexOf(d.ans[idx]),
+          explanation: idx === 11 ? d.sol12 : `Đáp án đúng là ${d.ans[idx]}: ${q[1][['A', 'B', 'C', 'D'].indexOf(d.ans[idx])]}.`
+        }))
+      }));
+    }
+
+    function buildToan8HK1Exams() {
+      const raw = [
+        {
+          no: '01', ans: ['C','D','B','A','A','B','D','B','C','D','C','A'],
+          sol12: '$P = (x + y - 3)^2 + (y - 1)^2 + 5 \\ge 5$; đạt GTNN bằng $5$ tại $x = 2, y = 1$.',
+          qs: [
+            ['Bậc của đơn thức $-7x^3y^2z$ là', ['$3$', '$7$', '$6$', '$5$']],
+            ['Thu gọn $5x^2y - 8x^2y + 3xy$.', ['$0$', '$-3x^2y$', '$3x^2y + 3xy$', '$-3x^2y + 3xy$']],
+            ['Tính $(x + 2)(x - 5)$.', ['$x^2 - 3x + 10$', '$x^2 - 3x - 10$', '$x^2 + 3x - 10$', '$x^2 - 7x + 10$']],
+            ['Khai triển $(2x - 3)^2$.', ['$4x^2 - 12x + 9$', '$4x^2 - 9$', '$4x^2 + 12x + 9$', '$2x^2 - 6x + 9$']],
+            ['Rút gọn $(x + 5)^2 - (x - 5)^2$.', ['$20x$', '$10x$', '$4x^2$', '$25$']],
+            ['Phân tích $4x^2 - 9y^2$ thành nhân tử.', ['$(2x + 3y)^2$', '$(2x - 3y)(2x + 3y)$', '$(2x - 3y)^2$', '$(4x - 9y)(x + y)$']],
+            ['Tập nghiệm của $x^2 - 25 = 0$ là', ['$\\{5\\}$', '$\\{-5\\}$', '$\\{-25; 25\\}$', '$\\{-5; 5\\}$']],
+            ['Biểu đồ số sách quyên góp của 4 lớp. Lớp 8D nhiều hơn 8A bao nhiêu cuốn?' + svgBarChart8(10, 16, 12, 20), ['$8$', '$10$', '$6$', '$12$']],
+            ['Hình bình hành có hai đường chéo vuông góc là hình gì?', ['Hình thang cân', 'Hình chữ nhật không vuông', 'Hình thoi', 'Tam giác cân']],
+            ['Trong hình, $M, N$ là trung điểm của $AB, AC$. Biết $BC = 4\\text{ cm}$. Tính $MN$.' + svgTriangleMN(), ['$3\\text{ cm}$', '$8\\text{ cm}$', '$4\\text{ cm}$', '$2\\text{ cm}$']],
+            ['Tam giác $ABC$ có $AD$ là phân giác trong ($D \\in BC$), $AB = 6\\text{ cm}, AC = 8\\text{ cm}, BC = 14\\text{ cm}$. Tính $BD$.', ['$14\\text{ cm}$', '$2\\text{ cm}$', '$6\\text{ cm}$', '$8\\text{ cm}$']],
+            ['Tìm GTNN của $P = x^2 + 2xy + 2y^2 - 6x - 8y + 15$.', ['$5$', '$6$', '$4$', '$15$']]
+          ]
+        },
+        {
+          no: '02', ans: ['C','B','A','C','A','D','D','D','C','B','A','B'],
+          sol12: '$a^3 + b^3 = (a + b)^3 - 3ab(a + b) = 8^3 - 3 \\cdot 12 \\cdot 8 = 512 - 288 = 224$.',
+          qs: [
+            ['Biểu thức nào sau đây là đa thức?', ['$\\frac{1}{x} + y$', '$\\sqrt{x} + 2$', '$3x^2 - xy + 1$', '$\\frac{x}{y + 1}$']],
+            ['Tính $(3x^2y)(-2xy^3)$.', ['$-5x^3y^4$', '$-6x^3y^4$', '$6x^3y^4$', '$-6x^2y^3$']],
+            ['Giá trị của $3x^2y - 2xy$ tại $x = -2, y = 2$ là', ['$32$', '$-32$', '$16$', '$24$']],
+            ['Điền vào chỗ trống: $(x + 4)^2 = x^2 + \\dots + 16$.', ['$-8x$', '$16x$', '$8x$', '$4x$']],
+            ['Rút gọn $(x + 3)(x^2 - 3x + 9) - x^3$.', ['$27$', '$9$', '$0$', '$-27$']],
+            ['Phân tích $x^3 - 16x$ thành nhân tử.', ['$x(x - 16)$', '$x(x^2 + 16)$', '$x(x - 4)^2$', '$x(x - 4)(x + 4)$']],
+            ['Tìm $x$ biết $(x + 2)^2 - x^2 = 20$.', ['$-4$', '$8$', '$5$', '$4$']],
+            ['Biểu đồ số khách của một cửa hàng. Tổng số khách trong 4 ngày là' + svgLineChart8(11, 17, 13, 21), ['$66$', '$58$', '$72$', '$62$']],
+            ['Tứ giác có ba góc bằng $85^\\circ, 95^\\circ, 110^\\circ$. Góc còn lại bằng', ['$90^\\circ$', '$60^\\circ$', '$70^\\circ$', '$80^\\circ$']],
+            ['Trong hình, $MN \\parallel BC$, $AM = 4\\text{ cm}, MB = 6\\text{ cm}, AN = 6\\text{ cm}$. Tính $NC$.' + svgTriangleMN(), ['$15\\text{ cm}$', '$9\\text{ cm}$', '$3\\text{ cm}$', '$6\\text{ cm}$']],
+            ['Một cọc cao $1,5\\text{ m}$ có bóng dài $2\\text{ m}$. Cùng lúc, cây có bóng dài $12\\text{ m}$. Cây cao bao nhiêu?', ['$9\\text{ m}$', '$6\\text{ m}$', '$18\\text{ m}$', '$12\\text{ m}$']],
+            ['Cho $a + b = 8, ab = 12$. Tính $a^3 + b^3$.', ['$416$', '$224$', '$320$', '$512$']]
+          ]
+        },
+        {
+          no: '03', ans: ['B','B','D','C','C','A','A','D','D','C','B','A'],
+          sol12: '$P = 25 - (x + 2)^2 - (y - 3)^2 \\le 25$; đạt GTLN bằng $25$ tại $x = -2, y = 3$.',
+          qs: [
+            ['Hệ số của đơn thức thu gọn $(-3x^2y)(2xy^2)$ là', ['$6$', '$-6$', '$2$', '$-3$']],
+            ['Tính $(12x^4y^3 - 8x^2y^2) : 4x^2y$ ($xy \\neq 0$).', ['$3x^2y^2 + 2y$', '$3x^2y^2 - 2y$', '$3x^4y^3 - 2x^2y^2$', '$3x^2y - 2y$']],
+            ['Tìm đa thức $Q$ biết $Q + (2x^2 - 3x) = 5x^2 + x - 4$.', ['$3x^2 + 4x + 4$', '$3x^2 - 2x - 4$', '$7x^2 - 2x - 4$', '$3x^2 + 4x - 4$']],
+            ['Tích $(x - 3)(x^2 + 3x + 9)$ bằng', ['$x^3 + 27$', '$(x - 3)^3$', '$x^3 - 27$', '$x^3 - 9$']],
+            ['Biểu thức $(2x - 1)^2 - 4x(x - 1)$ có giá trị bằng', ['$4$', '$-1$', '$1$', '$0$']],
+            ['Phân tích $x^2 + 6x + 9 - y^2$ thành nhân tử.', ['$(x + 3 - y)(x + 3 + y)$', '$(x + 3 - y)^2$', '$(x + 9 - y)(x + y)$', '$(x - 3 - y)(x - 3 + y)$']],
+            ['Tập nghiệm của $x^3 - 9x = 0$ là', ['$\\{-3; 0; 3\\}$', '$\\{-9; 0; 9\\}$', '$\\{0; 3\\}$', '$\\{-3; 3\\}$']],
+            ['Biểu đồ sở thích của $140$ học sinh (mỗi em chọn một nhóm). Số em thuộc nhóm B là' + svgPieChart8(), ['$21$', '$28$', '$49$', '$42$']],
+            ['Hình thang cân $ABCD$ ($AB \\parallel CD$) có $AC = 13\\text{ cm}$. Độ dài $BD$ bằng', ['$6,5\\text{ cm}$', '$12\\text{ cm}$', '$26\\text{ cm}$', '$13\\text{ cm}$']],
+            ['Trong hình, $M, N$ là trung điểm của $AB, AC$. Biết $BC = 8\\text{ cm}$. Tính $MN$.' + svgTriangleMN(), ['$5\\text{ cm}$', '$16\\text{ cm}$', '$4\\text{ cm}$', '$8\\text{ cm}$']],
+            ['Tam giác $ABC$ có $AD$ là phân giác trong ($D \\in BC$), $AB = 12\\text{ cm}, AC = 16\\text{ cm}, BC = 28\\text{ cm}$. Tính $BD$.', ['$16\\text{ cm}$', '$12\\text{ cm}$', '$4\\text{ cm}$', '$28\\text{ cm}$']],
+            ['Tìm GTLN của $P = 12 - x^2 - 4x - y^2 + 6y$.', ['$25$', '$12$', '$21$', '$17$']]
+          ]
+        },
+        {
+          no: '04', ans: ['B','A','C','B','D','D','D','B','A','C','A','C'],
+          sol12: '$(x + y)^2 = 2(x^2 + y^2) - (x - y)^2 = 2 \\cdot 25 - 9 = 41$.',
+          qs: [
+            ['Đơn thức nào đồng dạng với $5x^2y^3$?', ['$-2x^2y$', '$-2x^2y^3$', '$2xy^3$', '$5x^3y^2$']],
+            ['Một cửa sổ gồm $5$ tấm kính, mỗi tấm dài $2x\\text{ dm}$, rộng $3y\\text{ dm}$. Tổng diện tích là', ['$30xy\\text{ dm}^2$', '$25xy\\text{ dm}^2$', '$15xy\\text{ dm}^2$', '$6xy\\text{ dm}^2$']],
+            ['Tính $(x^2 - 2x + 3) \\cdot 3x$.', ['$3x^3 + 6x^2 + 9x$', '$3x^3 - 6x + 9$', '$3x^3 - 6x^2 + 9x$', '$3x^3 - 2x^2 + 9x$']],
+            ['Khai triển $(a + 2b)^3$.', ['$a^3 + 8b^3$', '$a^3 + 6a^2b + 12ab^2 + 8b^3$', '$a^3 + 3a^2b + 6ab^2 + 8b^3$', '$a^3 - 6a^2b + 12ab^2 - 8b^3$']],
+            ['Nếu $a + b = 7$ và $ab = 10$ thì $a^2 + b^2$ bằng', ['$49$', '$39$', '$69$', '$29$']],
+            ['Phân tích $2xy + xz + 8y + 4z$ thành nhân tử.', ['$(x + 4)(y + z)$', '$(x + 2)(4y + z)$', '$(x - 4)(2y + z)$', '$(x + 4)(2y + z)$']],
+            ['Tìm $x$ biết $(x - 3)(x + 3) - x(x - 2) = 5$.', ['$2$', '$-7$', '$5$', '$7$']],
+            ['Biểu đồ số sách quyên góp của 4 lớp. Lớp 8D nhiều hơn 8A bao nhiêu cuốn?' + svgBarChart8(13, 19, 15, 23), ['$8$', '$10$', '$6$', '$12$']],
+            ['Hình chữ nhật có hai cạnh kề bằng nhau là', ['Hình vuông', 'Hình thang thường', 'Tam giác đều', 'Hình bình hành không có góc vuông']],
+            ['Trong hình, $MN \\parallel BC$, $AM = 4\\text{ cm}, MB = 6\\text{ cm}, AN = 10\\text{ cm}$. Tính $NC$.' + svgTriangleMN(), ['$10\\text{ cm}$', '$25\\text{ cm}$', '$15\\text{ cm}$', '$5\\text{ cm}$']],
+            ['Một cọc cao $1,5\\text{ m}$ có bóng dài $2\\text{ m}$. Cùng lúc, cây có bóng dài $20\\text{ m}$. Cây cao bao nhiêu?', ['$15\\text{ m}$', '$30\\text{ m}$', '$10\\text{ m}$', '$20\\text{ m}$']],
+            ['Cho $x^2 + y^2 = 25$ và $x - y = 3$. Tính $(x + y)^2$.', ['$49$', '$16$', '$41$', '$34$']]
+          ]
+        },
+        {
+          no: '05', ans: ['A','D','C','A','B','C','D','B','D','A','B','C'],
+          sol12: '$P = (2x + y - 2)^2 + (x - 1)^2 + 7 \\ge 7$; đạt GTNN bằng $7$ tại $x = 1, y = 0$.',
+          qs: [
+            ['Đa thức $4x^3y^2 - 2x^4 + 5$ có bậc bằng', ['$5$', '$4$', '$9$', '$3$']],
+            ['Tính $P = 2x^2 - 3xy + y^2$ tại $x = 2, y = 1$.', ['$9$', '$5$', '$7$', '$3$']],
+            ['Giá trị của $2x(x - 1) - 2x^2$ tại $x = -4$ là', ['$-8$', '$0$', '$8$', '$16$']],
+            ['Tính nhanh $103 \\cdot 97$.', ['$9991$', '$10009$', '$9910$', '$9999$']],
+            ['Nếu $x - y = 4$ và $xy = 3$ thì $x^2 + y^2$ bằng', ['$19$', '$22$', '$16$', '$10$']],
+            ['Phân tích $8x^3 + 1$ thành nhân tử.', ['$(2x + 1)(4x^2 + 2x + 1)$', '$(2x - 1)(4x^2 + 2x + 1)$', '$(2x + 1)(4x^2 - 2x + 1)$', '$(2x + 1)^3$']],
+            ['Tập nghiệm của $x^2 + 8x + 16 = 0$ là', ['$\\{4\\}$', '$\\{-8\\}$', '$\\{-4; 4\\}$', '$\\{-4\\}$']],
+            ['Biểu đồ số khách của một cửa hàng. Tổng số khách trong 4 ngày là' + svgLineChart8(14, 20, 16, 24), ['$84$', '$74$', '$78$', '$70$']],
+            ['Hình thoi có thêm điều kiện nào thì là hình vuông?', ['Có hai cạnh đối bằng nhau', 'Có hai đường chéo vuông góc', 'Có hai cạnh đối song song', 'Có một góc vuông']],
+            ['Trong hình, $M, N$ là trung điểm của $AB, AC$. Biết $BC = 12\\text{ cm}$. Tính $MN$.' + svgTriangleMN(), ['$6\\text{ cm}$', '$12\\text{ cm}$', '$24\\text{ cm}$', '$7\\text{ cm}$']],
+            ['Tam giác $ABC$ có $AD$ là phân giác trong ($D \\in BC$), $AB = 18\\text{ cm}, AC = 24\\text{ cm}, BC = 42\\text{ cm}$. Tính $BD$.', ['$24\\text{ cm}$', '$18\\text{ cm}$', '$42\\text{ cm}$', '$6\\text{ cm}$']],
+            ['Tìm GTNN của $P = 5x^2 + y^2 + 4xy - 10x - 4y + 12$.', ['$5$', '$12$', '$7$', '$8$']]
+          ]
+        },
+        {
+          no: '06', ans: ['D','D','B','D','C','A','A','B','C','C','A','B'],
+          sol12: '$a^3 - b^3 = (a - b)(a^2 + ab + b^2) = 2 \\cdot 19 = 38$.',
+          qs: [
+            ['Biểu thức nào không phải đơn thức?', ['$x^2y$', '$-3xy^2$', '$7$', '$2x + y$']],
+            ['Thu gọn $(2x^2 + 3xy) - (x^2 - 4xy)$.', ['$3x^2 - xy$', '$x^2 - xy$', '$3x^2 + 7xy$', '$x^2 + 7xy$']],
+            ['Đa thức $(6x^3 - 9x^2 + 3x) : 3x$ ($x \\neq 0$) bằng', ['$2x^2 + 3x + 1$', '$2x^2 - 3x + 1$', '$2x^3 - 3x^2 + x$', '$2x^2 - 3x$']],
+            ['Đẳng thức nào là hằng đẳng thức?', ['$(a + b)^2 = a^2 + b^2$', '$a^3 + b^3 = (a + b)^3$', '$(a - b)^2 = a^2 - b^2$', '$(a - b)^2 = a^2 - 2ab + b^2$']],
+            ['Rút gọn $(x + 2)^3 - (x - 2)^3$.', ['$12x^2 - 16$', '$4x^3 + 16$', '$12x^2 + 16$', '$6x^2 + 8$']],
+            ['Phân tích $x^2 - 5x + 6$ thành nhân tử.', ['$(x - 2)(x - 3)$', '$(x - 1)(x - 6)$', '$(x + 2)(x - 3)$', '$(x + 2)(x + 3)$']],
+            ['Tìm $x$ biết $3x(x + 1) - 3x^2 = 12$.', ['$4$', '$3$', '$-4$', '$6$']],
+            ['Biểu đồ sở thích của $200$ học sinh (mỗi em chọn một nhóm). Số em thuộc nhóm B là' + svgPieChart8(), ['$70$', '$60$', '$40$', '$30$']],
+            ['Tứ giác $ABCD$ có $AB \\parallel CD$ và $AB = CD$. Tứ giác đó là', ['Tam giác', 'Hình thang cân không là hình bình hành', 'Hình bình hành', 'Ngũ giác']],
+            ['Trong hình, $MN \\parallel BC$, $AM = 4\\text{ cm}, MB = 6\\text{ cm}, AN = 14\\text{ cm}$. Tính $NC$.' + svgTriangleMN(), ['$14\\text{ cm}$', '$35\\text{ cm}$', '$21\\text{ cm}$', '$7\\text{ cm}$']],
+            ['Một cọc cao $1,5\\text{ m}$ có bóng dài $2\\text{ m}$. Cùng lúc, cây có bóng dài $28\\text{ m}$. Cây cao bao nhiêu?', ['$21\\text{ m}$', '$42\\text{ m}$', '$14\\text{ m}$', '$28\\text{ m}$']],
+            ['Cho $a - b = 2$ và $a^2 + ab + b^2 = 19$. Tính $a^3 - b^3$.', ['$19$', '$38$', '$76$', '$8$']]
+          ]
+        },
+        {
+          no: '07', ans: ['A','D','A','C','A','D','B','C','C','B','B','D'],
+          sol12: '$P = (x - y + 2)^2 + 5 \\ge 5$; đạt GTNN bằng $5$ khi $x - y = -2$.',
+          qs: [
+            ['Phần biến của đơn thức $-8x^3yz^2$ là', ['$x^3yz^2$', '$-8x^3yz^2$', '$x^3y^2z$', '$xyz$']],
+            ['Kết quả của $(-15x^5y^2) : (3x^2y)$, với $xy \\neq 0$, là', ['$5x^3y$', '$-5x^2y$', '$-12x^3y$', '$-5x^3y$']],
+            ['Thu gọn $4x^2y - (x^2y - 2xy) + 3xy$.', ['$3x^2y + 5xy$', '$3x^2y + xy$', '$5x^2y + 5xy$', '$5x^2y + xy$']],
+            ['Tích $(2x + 5)(2x - 5)$ bằng', ['$4x^2 - 20x + 25$', '$4x^2 + 25$', '$4x^2 - 25$', '$2x^2 - 25$']],
+            ['Giá trị của $51^2 - 49^2$ bằng', ['$200$', '$100$', '$2500$', '$4$']],
+            ['Phân tích $3x^2y - 12xy^2$ thành nhân tử.', ['$xy(3x - 4y)$', '$3x(x - 4y)$', '$3xy(x + 4y)$', '$3xy(x - 4y)$']],
+            ['Tập nghiệm của $(x - 2)(x + 4) = 0$ là', ['$\\{-2; 4\\}$', '$\\{-4; 2\\}$', '$\\{-4; -2\\}$', '$\\{2; 4\\}$']],
+            ['Biểu đồ số sách quyên góp của 4 lớp. Lớp 8D nhiều hơn 8A bao nhiêu cuốn?' + svgBarChart8(16, 22, 18, 26), ['$6$', '$8$', '$10$', '$12$']],
+            ['Hình bình hành có góc $A$ bằng $65^\\circ$. Góc $B$ kề với $A$ bằng', ['$65^\\circ$', '$125^\\circ$', '$115^\\circ$', '$90^\\circ$']],
+            ['Trong hình, $M, N$ là trung điểm của $AB, AC$. Biết $BC = 16\\text{ cm}$. Tính $MN$.' + svgTriangleMN(), ['$9\\text{ cm}$', '$8\\text{ cm}$', '$16\\text{ cm}$', '$32\\text{ cm}$']],
+            ['Tam giác $ABC$ có $AD$ là phân giác trong ($D \\in BC$), $AB = 24\\text{ cm}, AC = 32\\text{ cm}, BC = 56\\text{ cm}$. Tính $BD$.', ['$32\\text{ cm}$', '$24\\text{ cm}$', '$8\\text{ cm}$', '$56\\text{ cm}$']],
+            ['Tìm GTNN của $P = x^2 + y^2 - 2xy + 4x - 4y + 9$.', ['$9$', '$4$', '$13$', '$5$']]
+          ]
+        },
+        {
+          no: '08', ans: ['C','D','B','D','B','B','A','C','A','D','A','C'],
+          sol12: '$x^2 + y^2 = (x + y)^2 - 2xy = 25 - 8 = 17$; $x^4 + y^4 = (x^2 + y^2)^2 - 2x^2y^2 = 17^2 - 2 \\cdot 4^2 = 257$.',
+          qs: [
+            ['Đơn thức nào có bậc $4$?', ['$-2x^4y$', '$4xy$', '$3x^2yz$', '$x^3y^2$']],
+            ['Hệ số của $xy$ sau khi thu gọn $3xy - 5x^2 + 8xy - 2$ là', ['$5$', '$8$', '$-5$', '$11$']],
+            ['Tìm hệ số của $x^2$ trong $(x + 4)(2x - 1) + 3x^2$.', ['$3$', '$5$', '$7$', '$2$']],
+            ['Khai triển $(x - 2y)^3$.', ['$x^3 - 3x^2y + 6xy^2 - 8y^3$', '$x^3 - 8y^3$', '$x^3 + 6x^2y + 12xy^2 + 8y^3$', '$x^3 - 6x^2y + 12xy^2 - 8y^3$']],
+            ['Nếu $a + b = 6, a^2 + b^2 = 20$ thì $ab$ bằng', ['$16$', '$8$', '$4$', '$10$']],
+            ['Phân tích $x^3 - 27$ thành nhân tử.', ['$(x + 3)(x^2 - 3x + 9)$', '$(x - 3)(x^2 + 3x + 9)$', '$(x - 3)^3$', '$(x - 3)(x^2 - 3x + 9)$']],
+            ['Tìm $x$ biết $(2x + 1)^2 - 4x^2 = 17$.', ['$4$', '$8$', '$-4$', '$2$']],
+            ['Biểu đồ số khách của một cửa hàng. Tổng số khách trong 4 ngày là' + svgLineChart8(17, 23, 19, 27), ['$90$', '$96$', '$86$', '$82$']],
+            ['Hai đường chéo hình chữ nhật cắt nhau tại $O$. Nếu $AC = 18\\text{ cm}$ thì $OB$ bằng', ['$9\\text{ cm}$', '$18\\text{ cm}$', '$6\\text{ cm}$', '$36\\text{ cm}$']],
+            ['Trong hình, $MN \\parallel BC$, $AM = 4\\text{ cm}, MB = 6\\text{ cm}, AN = 18\\text{ cm}$. Tính $NC$.' + svgTriangleMN(), ['$9\\text{ cm}$', '$45\\text{ cm}$', '$18\\text{ cm}$', '$27\\text{ cm}$']],
+            ['Một cọc cao $1,5\\text{ m}$ có bóng dài $2\\text{ m}$. Cùng lúc, cây có bóng dài $36\\text{ m}$. Cây cao bao nhiêu?', ['$27\\text{ m}$', '$54\\text{ m}$', '$18\\text{ m}$', '$36\\text{ m}$']],
+            ['Cho $x + y = 5, xy = 4$. Tính $x^4 + y^4$.', ['$289$', '$273$', '$257$', '$225$']]
+          ]
+        },
+        {
+          no: '09', ans: ['C','D','D','B','A','B','D','C','B','A','C','A'],
+          sol12: '$P = 24 - (2x - y - 2)^2 \\le 24$; đạt GTLN bằng $24$ khi $2x - y = 2$.',
+          qs: [
+            ['Hệ số của hạng tử $x^2y$ trong $P = 7x^2y - 4xy^2 + 2$ là', ['$2$', '$-4$', '$7$', '$3$']],
+            ['Tích $2x(x - 3y + 4)$ bằng', ['$2x^2 + 6xy + 8x$', '$2x^2 - 3xy + 4x$', '$2x^2 - 6xy + 4$', '$2x^2 - 6xy + 8x$']],
+            ['Tính $P = (x - 2)(x + 4) - x^2$ tại $x = 5$.', ['$18$', '$-2$', '$10$', '$2$']],
+            ['Tính nhanh $98^2 + 4 \\cdot 98 + 4$.', ['$9800$', '$10000$', '$10404$', '$9604$']],
+            ['Rút gọn $(x - 4)^2 - (x - 4)(x + 4)$.', ['$-8x + 32$', '$8x - 32$', '$32$', '$-8x$']],
+            ['Phân tích $x^3 + 2x^2 - x - 2$ thành nhân tử.', ['$x(x + 2)(x - 1)$', '$(x + 2)(x - 1)(x + 1)$', '$(x - 2)(x - 1)(x + 1)$', '$(x + 2)(x^2 + 1)$']],
+            ['Tập nghiệm của $x(x - 5) + 2(x - 5) = 0$ là', ['$\\{-2; -5\\}$', '$\\{2; 5\\}$', '$\\{-5; 2\\}$', '$\\{-2; 5\\}$']],
+            ['Biểu đồ sở thích của $260$ học sinh (mỗi em chọn một nhóm). Số em thuộc nhóm B là' + svgPieChart8(), ['$91$', '$39$', '$78$', '$52$']],
+            ['Hình thoi có chu vi $48\\text{ cm}$. Một cạnh dài', ['$24\\text{ cm}$', '$12\\text{ cm}$', '$16\\text{ cm}$', '$8\\text{ cm}$']],
+            ['Trong hình, $M, N$ là trung điểm của $AB, AC$. Biết $BC = 20\\text{ cm}$. Tính $MN$.' + svgTriangleMN(), ['$10\\text{ cm}$', '$20\\text{ cm}$', '$11\\text{ cm}$', '$40\\text{ cm}$']],
+            ['Tam giác $ABC$ có $AD$ là phân giác trong ($D \\in BC$), $AB = 30\\text{ cm}, AC = 40\\text{ cm}, BC = 70\\text{ cm}$. Tính $BD$.', ['$70\\text{ cm}$', '$40\\text{ cm}$', '$30\\text{ cm}$', '$10\\text{ cm}$']],
+            ['Tìm GTLN của $P = 20 - 4x^2 - y^2 + 4xy + 8x - 4y$.', ['$24$', '$20$', '$28$', '$16$']]
+          ]
+        },
+        {
+          no: '10', ans: ['B','A','C','C','D','D','A','C','A','B','D','B'],
+          sol12: '$ab = \\frac{49 - 29}{2} = 10$; $a^3 + b^3 = (a + b)^3 - 3ab(a + b) = 343 - 210 = 133$.',
+          qs: [
+            ['Đa thức nào có bậc $3$?', ['$x + y$', '$x^2y + y^2 - 1$', '$x^4 - y^3$', '$x^2y^2 + 1$']],
+            ['Hình chữ nhật dài $(x + 3)\\text{ cm}$, rộng $x\\text{ cm}$ ($x > 0$). Diện tích là', ['$(x^2 + 3x)\\text{ cm}^2$', '$(x^2 + 3)\\text{ cm}^2$', '$(2x + 3)\\text{ cm}^2$', '$(2x^2 + 6x)\\text{ cm}^2$']],
+            ['Tổng của hai đa thức $x^2 - 3xy + 4$ và $-x^2 + 5xy - 7$ là', ['$2x^2 + 2xy - 3$', '$-8xy - 3$', '$2xy - 3$', '$2xy + 11$']],
+            ['Tích $(3 + x)(9 - 3x + x^2)$ bằng', ['$27 - x^3$', '$9 + x^3$', '$27 + x^3$', '$(3 + x)^3$']],
+            ['Biểu thức $(x + 1)(x^2 - x + 1) - (x - 2)(x^2 + 2x + 4)$ bằng', ['$7$', '$-9$', '$-7$', '$9$']],
+            ['Phân tích $9x^2 - 12xy + 4y^2$ thành nhân tử.', ['$(3x - 2y)(3x + 2y)$', '$(9x - 4y)^2$', '$(3x + 2y)^2$', '$(3x - 2y)^2$']],
+            ['Tìm $x$ biết $(x + 1)^2 - (x - 1)^2 = 28$.', ['$7$', '$14$', '$-7$', '$4$']],
+            ['Biểu đồ số sách quyên góp của 4 lớp. Lớp 8D nhiều hơn 8A bao nhiêu cuốn?' + svgBarChart8(19, 25, 21, 29), ['$12$', '$8$', '$10$', '$6$']],
+            ['Hình thang cân $ABCD$ ($AB \\parallel CD$) có góc $A$ bằng $70^\\circ$. Góc $D$ bằng', ['$110^\\circ$', '$120^\\circ$', '$90^\\circ$', '$70^\\circ$']],
+            ['Trong hình, $MN \\parallel BC$, $AM = 4\\text{ cm}, MB = 6\\text{ cm}, AN = 22\\text{ cm}$. Tính $NC$.' + svgTriangleMN(), ['$55\\text{ cm}$', '$33\\text{ cm}$', '$11\\text{ cm}$', '$22\\text{ cm}$']],
+            ['Một cọc cao $1,5\\text{ m}$ có bóng dài $2\\text{ m}$. Cùng lúc, cây có bóng dài $44\\text{ m}$. Cây cao bao nhiêu?', ['$44\\text{ m}$', '$22\\text{ m}$', '$66\\text{ m}$', '$33\\text{ m}$']],
+            ['Cho $a + b = 7$ và $a^2 + b^2 = 29$. Tính $a^3 + b^3$.', ['$203$', '$133$', '$343$', '$119$']]
+          ]
+        }
+      ];
+
+      return raw.map(d => ({
+        id: `exam-8-hk1-${d.no}`,
+        grade: 8,
+        term: 'HK1',
+        title: `Đề Trắc Nghiệm Cuối Học Kì I – Toán 8 (Đề số ${d.no})`,
+        description: '12 câu trắc nghiệm chuẩn cấu trúc HKI Toán 8 (2026–2027), kèm hình vẽ minh họa và hướng dẫn giải câu 12.',
+        questions: d.qs.map((q, idx) => ({
+          q: q[0],
+          options: q[1],
+          answer: ['A', 'B', 'C', 'D'].indexOf(d.ans[idx]),
+          explanation: idx === 11 ? d.sol12 : `Đáp án đúng là ${d.ans[idx]}: ${q[1][['A', 'B', 'C', 'D'].indexOf(d.ans[idx])]}.`
+        }))
+      }));
+    }
+
+    window.PRACTICE_EXAMS = [
+      ...buildToan6HK1Exams(),
+      ...buildToan7HK1Exams(),
+      ...buildToan8HK1Exams()
+    ];
+
+    // Không lưu đề thi các trường ở GK1 và HK1 theo yêu cầu
+    window.SCHOOL_EXAMS = [];
+
+    // =========================================================================
+    // 4. TRẠNG THÁI ỨNG DỤNG & BỘ NHỚ CỤC BỘ
+    // =========================================================================
+    const STORAGE_KEYS = {
+      smiles: 'has_class_smiles_v1',
+      gratitudes: 'has_class_gratitudes_v1',
+      studentName: 'has_class_student_name_v1',
+      soundOn: 'has_class_sound_v1'
+    };
+
+    const state = {
+      selectedGrade: 8,
+      selectedTerm: 'HK1',
+      selectedSubTab: 'practice',
+      studentName: localStorage.getItem(STORAGE_KEYS.studentName) || '',
+      soundOn: localStorage.getItem(STORAGE_KEYS.soundOn) !== 'false',
+      currentExam: null,
+      userAnswers: {},
+      examSubmitted: false
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderMath(el) {
+      if (window.renderMathInElement && el) {
+        try {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    // =========================================================================
+    // 5. ÂM THANH CHUÔNG CHÁNH NIỆM (WEB AUDIO API)
+    // =========================================================================
+    function playMindfulBell() {
+      if (!state.soundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [528, 1056].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(i === 0 ? 0.14 : 0.04, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 2.3);
+        });
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      localStorage.setItem(STORAGE_KEYS.soundOn, String(state.soundOn));
+      const btn = document.getElementById('soundToggleBtn');
+      if (btn) btn.textContent = state.soundOn ? '🔔' : '🔕';
+      if (state.soundOn) {
+        playMindfulBell();
+        showToast('Đã bật tiếng chuông chánh niệm');
+      } else {
+        showToast('Đã tắt âm thanh');
+      }
+    }
+
+    // =========================================================================
+    // 6. ĐIỀU HƯỚNG & HIỂN THỊ DANH MỤC
+    // =========================================================================
+    function closeWelcomeModal() {
+      document.getElementById('welcomeOverlay').classList.add('hidden');
+      playMindfulBell();
+    }
+
+    function openWelcomeModal() {
+      document.getElementById('welcomeOverlay').classList.remove('hidden');
+    }
+
+    function goHome() {
+      document.getElementById('homeView').classList.remove('hidden');
+      document.getElementById('gradeView').classList.add('hidden');
+      document.getElementById('examView').classList.add('hidden');
+    }
+
+    function selectGrade(grade) {
+      state.selectedGrade = grade;
+      state.selectedTerm = 'HK1';
+      state.selectedSubTab = 'practice';
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('examView').classList.add('hidden');
+      document.getElementById('gradeView').classList.remove('hidden');
+      document.getElementById('gradeHeading').textContent = `Toán Lớp ${grade}`;
+      renderTermTabs();
+      renderSubTabs();
+      renderSubTabContent();
+      playMindfulBell();
+    }
+
+    function selectTerm(term) {
+      state.selectedTerm = term;
+      renderTermTabs();
+      renderSubTabContent();
+    }
+
+    function selectSubTab(sub) {
+      state.selectedSubTab = sub;
+      renderSubTabs();
+      renderSubTabContent();
+    }
+
+    function updateStudentName(val) {
+      state.studentName = val;
+      localStorage.setItem(STORAGE_KEYS.studentName, val);
+    }
+
+    function renderTermTabs() {
+      const terms = [
+        { id: 'GK1', label: 'Giữa Kì I (GK1)' },
+        { id: 'HK1', label: 'Cuối Kì I (HK1)' },
+        { id: 'GK2', label: 'Giữa Kì II (GK2)' },
+        { id: 'CK2', label: 'Cuối Kì II (CK2)' }
+      ];
+      document.getElementById('termTabs').innerHTML = terms.map(t => {
+        const active = state.selectedTerm === t.id;
+        return `<button onclick="selectTerm('${t.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+          active
+            ? 'bg-amber-800 text-white shadow-xs'
+            : 'bg-stone-100 hover:bg-stone-200 text-stone-700'
+        }">${t.label}</button>`;
+      }).join('');
+    }
+
+    function renderSubTabs() {
+      const tabs = [
+        { id: 'outline', label: '📖 Đề cương' },
+        { id: 'practice', label: '✍️ Đề Luyện Tập' },
+        { id: 'schools', label: '🏫 Đề thi các trường' }
+      ];
+      document.getElementById('subTabs').innerHTML = tabs.map(t => {
+        const active = state.selectedSubTab === t.id;
+        return `<button onclick="selectSubTab('${t.id}')" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold transition-all cursor-pointer ${
+          active
+            ? 'bg-amber-900 text-white shadow-sm'
+            : 'bg-white border border-stone-200 hover:border-amber-700/40 text-stone-700'
+        }">${t.label}</button>`;
+      }).join('');
+    }
+
+    function renderSubTabContent() {
+      const container = document.getElementById('subTabContent');
+      if (!container) return;
+      const g = state.selectedGrade;
+      const t = state.selectedTerm;
+      const sub = state.selectedSubTab;
+
+      // Khung nhập tên học sinh chỉ hiển thị tại mục Đề Luyện Tập
+      const studentBannerHtml = sub === 'practice' ? `
+        <div class="clean-card rounded-2xl p-3.5 sm:p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-amber-700/20 bg-amber-50/60">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">✍️</span>
+            <div>
+              <div class="text-xs font-extrabold text-amber-950">Họ và tên học sinh</div>
+              <div class="text-[11px] text-stone-600">Nhập tên để ghi nhận kết quả trong góc Mỉm Cười</div>
+            </div>
+          </div>
+          <input id="practiceStudentName" type="text" value="${escapeHtml(state.studentName || '')}"
+            oninput="updateStudentName(this.value)"
+            placeholder="Nhập họ và tên của con..."
+            class="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-amber-700/25 bg-white text-xs font-semibold text-stone-800 focus:outline-none focus:border-amber-700" />
+        </div>
+      ` : '';
+
+      if (sub === 'outline') {
+        const guides = (window.STUDY_GUIDES || []).filter(item => item.grade === g && item.term === t);
+        if (!guides.length) {
+          container.innerHTML = `<div class="clean-card rounded-2xl p-8 text-center text-stone-500 text-xs">Chưa có đề cương cho Toán ${g} - ${t}.</div>`;
+          return;
+        }
+        container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${guides.map(item => `
+          <div class="clean-card rounded-2xl p-5 flex flex-col justify-between gap-4 border border-amber-800/15 hover:border-amber-700/40 transition-all">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">Toán ${item.grade} • ${item.term}</span>
+                <span class="text-[11px] font-semibold text-stone-500">${escapeHtml(item.school || 'Đề cương ôn tập')}</span>
+              </div>
+              <h4 class="font-extrabold text-stone-900 text-sm sm:text-base">${escapeHtml(item.title)}</h4>
+              <p class="text-xs text-stone-600">${escapeHtml(item.summary || '')}</p>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-200/70">
+              <button onclick="openStudyGuide('${item.id}')" class="px-3.5 py-2 rounded-xl bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">📖 Xem Đề Cương</button>
+            </div>
+          </div>
+        `).join('')}</div>`;
+        return;
+      }
+
+      if (sub === 'practice') {
+        const exams = (window.PRACTICE_EXAMS || []).filter(item => item.grade === g && item.term === t);
+        if (!exams.length) {
+          container.innerHTML = studentBannerHtml + `<div class="clean-card rounded-2xl p-8 text-center text-stone-500 text-xs">Chưa có đề luyện tập cho Toán ${g} - ${t}.</div>`;
+          return;
+        }
+        container.innerHTML = studentBannerHtml + `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${exams.map(item => `
+          <div class="clean-card rounded-2xl p-5 flex flex-col justify-between gap-4 border border-amber-800/15 hover:border-amber-700/40 transition-all">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">Toán ${item.grade} • ${item.term}</span>
+                <span class="text-[11px] font-semibold text-stone-500">${(item.questions || []).length} câu trắc nghiệm</span>
+              </div>
+              <h4 class="font-extrabold text-stone-900 text-sm sm:text-base">${escapeHtml(item.title)}</h4>
+              <p class="text-xs text-stone-600">${escapeHtml(item.description || 'Rèn luyện từng bước vững vàng, có hướng dẫn giải chi tiết.')}</p>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-200/70">
+              ${item.pdfUrl ? `<a href="${escapeHtml(item.pdfUrl)}" download class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold transition-all">📥 Tải PDF</a>` : ''}
+              <button onclick="launchExam('${item.id}')" class="px-4 py-2 rounded-xl bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">👣 Bắt Đầu Làm Bài</button>
+            </div>
+          </div>
+        `).join('')}</div>`;
+        return;
+      }
+
+      if (sub === 'schools') {
+        // Không hiển thị đề thi các trường ở GK1 và HK1
+        const schoolExams = (window.SCHOOL_EXAMS || []).filter(item =>
+          item.grade === g && item.term === t && item.term !== 'GK1' && item.term !== 'HK1'
+        );
+        if (!schoolExams.length) {
+          container.innerHTML = `<div class="clean-card rounded-2xl p-8 text-center text-stone-500 text-xs">Chưa có đề thi các trường cho Toán ${g} - ${t}.</div>`;
+          return;
+        }
+        container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${schoolExams.map(item => `
+          <div class="clean-card rounded-2xl p-5 flex flex-col justify-between gap-4 border border-amber-800/15 hover:border-amber-700/40 transition-all">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-100 text-stone-800">Toán ${item.grade} • ${item.term}</span>
+                <span class="text-[11px] font-semibold text-amber-800">${escapeHtml(item.school || 'Đề tham khảo')}</span>
+              </div>
+              <h4 class="font-extrabold text-stone-900 text-sm sm:text-base">${escapeHtml(item.title)}</h4>
+              <p class="text-xs text-stone-600">${escapeHtml(item.description || 'Tài liệu đề kiểm tra tham khảo.')}</p>
+            </div>
+            ${item.pdfUrl ? `
+              <div class="flex items-center justify-end gap-2 pt-2 border-t border-stone-200/70">
+                <a href="${escapeHtml(item.pdfUrl)}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold transition-all">👁️ Xem PDF</a>
+                <a href="${escapeHtml(item.pdfUrl)}" download class="px-3.5 py-2 rounded-xl bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold shadow-sm transition-all">📥 Tải PDF</a>
+              </div>
+            ` : ''}
+          </div>
+        `).join('')}</div>`;
+      }
+    }
+
+    // =========================================================================
+    // 7. LÀM BÀI TRẮC NGHIỆM & CHẤM ĐIỂM TỰ ĐỘNG
+    // =========================================================================
+    function launchExam(examId) {
+      const exam = (window.PRACTICE_EXAMS || []).find(e => e.id === examId);
+      if (!exam) return;
+      state.currentExam = exam;
+      state.userAnswers = {};
+      state.examSubmitted = false;
+
+      document.getElementById('gradeView').classList.add('hidden');
+      document.getElementById('examView').classList.remove('hidden');
+      document.getElementById('examMeta').textContent = `Toán ${exam.grade} • ${exam.term}${state.studentName ? ' • Học sinh: ' + state.studentName : ''}`;
+      document.getElementById('examTitle').textContent = exam.title;
+      document.getElementById('examSubmitBar').classList.remove('hidden');
+      document.getElementById('examResultCard').classList.add('hidden');
+
+      renderExamQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      playMindfulBell();
+    }
+
+    function exitExam() {
+      document.getElementById('examView').classList.add('hidden');
+      document.getElementById('gradeView').classList.remove('hidden');
+    }
+
+    function selectAnswer(qIdx, optIdx) {
+      if (state.examSubmitted) return;
+      state.userAnswers[qIdx] = optIdx;
+      renderExamQuestions();
+    }
+
+    function renderExamQuestions() {
+      const exam = state.currentExam;
+      if (!exam) return;
+      const total = exam.questions.length;
+      const answeredCount = Object.keys(state.userAnswers).length;
+      document.getElementById('examProgressBadge').textContent = `Đã chọn: ${answeredCount}/${total}`;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const container = document.getElementById('examQuestionsContainer');
+      container.innerHTML = exam.questions.map((qObj, qIdx) => {
+        const chosen = state.userAnswers[qIdx];
+        return `
+          <div class="clean-card rounded-2xl p-4 sm:p-6 border border-stone-200/80 space-y-3">
+            <div class="text-xs sm:text-sm font-bold text-stone-900 leading-relaxed">
+              <span class="inline-block px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 mr-1.5">Câu ${qIdx + 1}.</span>
+              <span>${qObj.q}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${qObj.options.map((opt, optIdx) => {
+                let cls = 'bg-stone-50 hover:bg-amber-50/70 border-stone-200 text-stone-800';
+                if (!state.examSubmitted && chosen === optIdx) {
+                  cls = 'bg-amber-100 border-amber-700 text-amber-950 font-bold';
+                } else if (state.examSubmitted) {
+                  if (optIdx === qObj.answer) {
+                    cls = 'bg-emerald-100 border-emerald-700 text-emerald-950 font-bold';
+                  } else if (chosen === optIdx && chosen !== qObj.answer) {
+                    cls = 'bg-rose-100 border-rose-600 text-rose-950';
+                  }
+                }
+                return `
+                  <button onclick="selectAnswer(${qIdx}, ${optIdx})" class="p-3 rounded-xl border text-left text-xs sm:text-sm flex items-start gap-2 transition-all cursor-pointer ${cls}">
+                    <span class="font-extrabold shrink-0">${letters[optIdx]}.</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${state.examSubmitted ? `
+              <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-800/15 text-xs text-stone-700 leading-relaxed">
+                <strong class="text-amber-900">💡 Hướng dẫn:</strong> ${qObj.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      renderMath(container);
+    }
+
+    function submitExam() {
+      const exam = state.currentExam;
+      if (!exam || state.examSubmitted) return;
+      state.examSubmitted = true;
+
+      let correct = 0;
+      exam.questions.forEach((qObj, idx) => {
+        if (state.userAnswers[idx] === qObj.answer) correct++;
+      });
+      const total = exam.questions.length;
+      const score = ((correct / total) * 10).toFixed(2);
+
+      // Lưu vào góc Mỉm Cười
+      const smiles = JSON.parse(localStorage.getItem(STORAGE_KEYS.smiles) || '[]');
+      smiles.unshift({
+        student: state.studentName.trim() || 'Học sinh Ha’s Class',
+        title: exam.title,
+        score: `${correct}/${total} câu (${score} điểm)`,
+        time: new Date().toLocaleString('vi-VN')
+      });
+      localStorage.setItem(STORAGE_KEYS.smiles, JSON.stringify(smiles.slice(0, 50)));
+
+      document.getElementById('examSubmitBar').classList.add('hidden');
+      const resCard = document.getElementById('examResultCard');
+      resCard.classList.remove('hidden');
+      resCard.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-extrabold uppercase text-amber-800">🪷 Hoàn Thành Bước Chân Luyện Tập</div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-stone-900 mt-1">
+              ${escapeHtml(state.studentName.trim() || 'Con')} đã làm đúng ${correct}/${total} câu (${score} điểm)
+            </h3>
+            <p class="text-xs text-stone-600 mt-1">Thầy khen ngợi sự kiên trì của con! Con hãy xem lại hướng dẫn giải ở từng câu bên trên nhé.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="launchExam('${exam.id}')" class="px-4 py-2.5 rounded-xl bg-white border border-amber-800/25 text-amber-900 text-xs font-bold hover:bg-amber-100 cursor-pointer">🔄 Làm lại đề</button>
+            <button onclick="exitExam()" class="px-4 py-2.5 rounded-xl bg-amber-800 text-white text-xs font-bold hover:bg-amber-900 cursor-pointer">Danh sách đề</button>
+          </div>
+        </div>
+      `;
+
+      renderExamQuestions();
+      resCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      playMindfulBell();
+    }
+
+    // =========================================================================
+    // 8. CÁC MODAL: ĐỀ CƯƠNG, MỈM CƯỜI, LẮNG NGHE, HOAN HỶ
+    // =========================================================================
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openStudyGuide(id) {
+      const sg = (window.STUDY_GUIDES || []).find(g => g.id === id);
+      if (!sg) return;
+      document.getElementById('sgBadge').textContent = `Toán ${sg.grade} • ${sg.term} • ${sg.school}`;
+      document.getElementById('sgTitle').textContent = sg.title;
+      const body = document.getElementById('sgBody');
+      body.innerHTML = sg.sections.map(sec => `
+        <div class="rounded-2xl bg-stone-50 p-4 border border-stone-200/80 space-y-2">
+          <h4 class="font-extrabold text-amber-950 text-sm">${escapeHtml(sec.heading)}</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-stone-700">
+            ${sec.bullets.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+      document.getElementById('studyGuideModal').classList.remove('hidden');
+      renderMath(body);
+    }
+
+    function openSmileModal() {
+      const smiles = JSON.parse(localStorage.getItem(STORAGE_KEYS.smiles) || '[]');
+      const list = document.getElementById('smileList');
+      if (!smiles.length) {
+        list.innerHTML = `<div class="p-6 text-center text-stone-500">Chưa có bài luyện tập nào được ghi nhận. Con hãy chọn một đề và thong dong hoàn thành nhé! 🪷</div>`;
+      } else {
+        list.innerHTML = smiles.map(s => `
+          <div class="rounded-2xl p-3.5 bg-amber-50/70 border border-amber-800/15 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-extrabold text-stone-900">${escapeHtml(s.student)}</div>
+              <div class="text-stone-600 mt-0.5">${escapeHtml(s.title)}</div>
+              <div class="text-[11px] text-stone-400 mt-0.5">${escapeHtml(s.time)}</div>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-amber-800 text-white font-bold shrink-0">${escapeHtml(s.score)}</span>
+          </div>
+        `).join('');
+      }
+      document.getElementById('smileModal').classList.remove('hidden');
+    }
+
+    function renderGratitudes() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.gratitudes) || '[]');
+      const defaults = [
+        {
+          author: 'Thầy Hà',
+          target: 'Gửi Các Con Học Sinh',
+          text: 'Cảm ơn các con mỗi ngày đã cố gắng từng chút một. Chỉ cần hôm nay con hiểu thêm một ý nhỏ hơn hôm qua, đó đã là một bước chân rất đẹp rồi.',
+          time: 'Ha’s Class'
+        }
+      ];
+      const all = [...saved, ...defaults];
+      document.getElementById('gratitudeList').innerHTML = all.map(g => `
+        <div class="rounded-2xl p-4 bg-stone-50 border border-stone-200/80 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-extrabold text-emerald-900">${escapeHtml(g.target)}</span>
+            <span class="text-stone-400">${escapeHtml(g.time)}</span>
+          </div>
+          <p class="text-xs text-stone-700 leading-relaxed">“${escapeHtml(g.text)}”</p>
+          <div class="text-[11px] font-bold text-stone-500 text-right">— ${escapeHtml(g.author)}</div>
+        </div>
+      `).join('');
+    }
+
+    function openListenModal() {
+      renderGratitudes();
+      document.getElementById('listenModal').classList.remove('hidden');
+    }
+
+    function saveGratitude() {
+      const author = document.getElementById('gratitudeAuthor').value.trim() || 'Một bạn nhỏ Ha’s Class';
+      const target = document.getElementById('gratitudeTarget').value;
+      const text = document.getElementById('gratitudeText').value.trim();
+      if (!text) {
+        showToast('Con hãy viết lời nhắn trước khi gửi nhé ✍️');
+        return;
+      }
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.gratitudes) || '[]');
+      saved.unshift({
+        author,
+        target,
+        text,
+        time: new Date().toLocaleDateString('vi-VN')
+      });
+      localStorage.setItem(STORAGE_KEYS.gratitudes, JSON.stringify(saved.slice(0, 60)));
+      document.getElementById('gratitudeText').value = '';
+      renderGratitudes();
+      playMindfulBell();
+      showToast('Đã lưu lời biết ơn của con 💚');
+    }
+
+    function openJoyModal() {
+      const list = document.getElementById('joyAttachmentsList');
+      const items = (window.PRACTICE_EXAMS || []).filter(e => e.pdfUrl);
+      if (!items.length) {
+        list.innerHTML = `
+          <div class="rounded-2xl p-5 bg-rose-50/70 border border-rose-800/15 text-stone-700 space-y-2 leading-relaxed">
+            <div class="font-extrabold text-rose-950">🌸 Kho Đề Luyện Tập Trực Tuyến Đã Sẵn Sàng</div>
+            <p>Hiện toàn bộ <strong>30 đề ôn tập Cuối Học Kì I (Toán 6, Toán 7, Toán 8)</strong> đã được tích hợp trực tiếp trên trang web để các con làm bài và xem lời giải chi tiết ngay.</p>
+            <p class="text-stone-500">Khi thầy đính kèm thêm tệp PDF mới, các con có thể tải trực tiếp tại đây.</p>
+          </div>
+        `;
+      } else {
+        list.innerHTML = items.map(item => `
+          <div class="rounded-2xl p-3.5 bg-stone-50 border border-stone-200 flex items-center justify-between gap-3">
+            <div>
+              <div class="font-extrabold text-stone-900">${escapeHtml(item.title)}</div>
+              <div class="text-[11px] text-stone-500">Toán ${item.grade} • ${item.term}</div>
+            </div>
+            <a href="${escapeHtml(item.pdfUrl)}" download class="px-3.5 py-2 rounded-xl bg-amber-800 hover:bg-amber-900 text-white font-bold shrink-0">📥 Tải về</a>
+          </div>
+        `).join('');
+      }
+      document.getElementById('joyModal').classList.remove('hidden');
+    }
+
+    // Gắn toàn bộ hàm xử lý lên đối tượng window
+    window.closeWelcomeModal = closeWelcomeModal;
+    window.openWelcomeModal = openWelcomeModal;
+    window.goHome = goHome;
+    window.selectGrade = selectGrade;
+    window.selectTerm = selectTerm;
+    window.selectSubTab = selectSubTab;
+    window.updateStudentName = updateStudentName;
+    window.launchExam = launchExam;
+    window.exitExam = exitExam;
+    window.selectAnswer = selectAnswer;
+    window.submitExam = submitExam;
+    window.closeModal = closeModal;
+    window.openStudyGuide = openStudyGuide;
+    window.openSmileModal = openSmileModal;
+    window.openListenModal = openListenModal;
+    window.saveGratitude = saveGratitude;
+    window.openJoyModal = openJoyModal;
+    window.toggleSound = toggleSound;
+    window.playMindfulBell = playMindfulBell;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('soundToggleBtn');
+      if (btn) btn.textContent = state.soundOn ? '🔔' : '🔕';
+    });
+  </script>
+</body>
+</html>
